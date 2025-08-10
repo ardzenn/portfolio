@@ -82,23 +82,16 @@ export default function BizCorePage() {
   return (
     <div className="bizcore-page">
       {/* Header */}
-      <header className="bc-header">
-        <div className="bc-container">
-          <div className="bc-nav">
-            <div className="bc-logo" title="BizCore">
-              <div className="bc-logo-icon">
-                <img src="/screens/bizCoreLogo.svg" alt="BizCore Logo" width="32" height="32" />
-              </div>
-              <span className="bc-logo-text">BizCore</span>
-            </div>
-            
-                         <nav className="bc-nav-links">
-               <button onClick={() => window.location.hash = ''}>← Back to Portfolio</button>
-               <button onClick={() => scrollToSection('features')}>Features</button>
-               <button onClick={() => scrollToSection('contact')}>Contact</button>
-             </nav>
-          </div>
+      <header className="tl-nav">
+        <div className="tl-brand" onClick={() => window.location.hash = ''} style={{ cursor: 'pointer' }}>
+          <span className="tl-logo">AG</span><span className="tl-sep">/</span><span className="tl-strap">Ardon Garcia</span>
         </div>
+        <nav className="tl-links">
+          <a className="chip" href="mailto:dev@ardongarcia.space">Email</a>
+          <a className="chip" href="/Resume_Ardon_Garcia.pdf" download>Resume</a>
+          <a className="chip" href="https://www.linkedin.com/in/ardongarcia" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="chip" href="https://github.com/ardzenn" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
       </header>
 
       {/* Hero Section */}

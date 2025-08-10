@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 
 const PROFILE = {
   email: "dev@ardongarcia.space",
@@ -29,18 +29,6 @@ export default function Portfolio(){
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Loading screen effect
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-      document.body.classList.remove('loading');
-    }, 2000);
-    
-    return () => {
-      clearTimeout(timer);
-      document.body.classList.remove('loading');
-    };
-  }, []);
 
   // SEO: Update meta description based on active slide
   useEffect(() => {
@@ -55,23 +43,23 @@ export default function Portfolio(){
 
   // Lightbox state
   const [lightbox, setLightbox] = useState({ open: false, src: "", group: "", index: 0 });
-  const openLightbox = (caseId, startIndex = 0) => {
+  const openLightbox = useCallback((caseId, startIndex = 0) => {
     const cidx = CASES.findIndex(c => c.id === caseId);
     if (cidx < 0) return;
     const media = CASES[cidx].media;
     const idx = Math.max(0, Math.min(startIndex, media.length - 1));
     setLightbox({ open: true, src: media[idx], group: caseId, index: idx });
     document.body.style.overflow = "hidden";
-  };
-  const closeLightbox = () => { setLightbox(l => ({ ...l, open: false })); document.body.style.overflow = ""; };
-  const stepLightbox = (dir) => {
+  }, []);
+  const closeLightbox = useCallback(() => { setLightbox(l => ({ ...l, open: false })); document.body.style.overflow = ""; }, []);
+  const stepLightbox = useCallback((dir) => {
     setLightbox(l => {
       const c = CASES.find(x => x.id === l.group);
       if (!c) return l;
       const next = (l.index + dir + c.media.length) % c.media.length;
       return { open: true, src: c.media[next], group: l.group, index: next };
     });
-  };
+  }, []);
   useEffect(() => {
     if (!lightbox.open) return;
     const onKey = (e) => {
@@ -134,15 +122,19 @@ export default function Portfolio(){
     const setVars=(el,tx,ty,rx,ry)=>{ el.style.setProperty("--tx",tx); el.style.setProperty("--ty",ty); el.style.setProperty("--rx",rx); el.style.setProperty("--ry",ry); };
     const reset=(slide)=> slide && setVars(slide,"0px","0px","0deg","0deg");
     const onMove=e=>{
+      if(ticking) return;
       const slide=e.target.closest(".tl-slide"); if(!slide) return;
       const media=slide.querySelector(".slide-media"); if(!media) return;
-      const r=media.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
-      const nx=Math.max(-1,Math.min(1),(x/r.width)*2-1), ny=Math.max(-1,Math.min(1),(y/r.height)*2-1);
-      const tx=(nx*10).toFixed(2)+"px", ty=(ny*10).toFixed(2)+"px", rx=(-ny*3).toFixed(2)+"deg", ry=(nx*3).toFixed(2)+"deg";
-      if(!ticking){ window.requestAnimationFrame(()=>{ setVars(slide,tx,ty,rx,ry); ticking=false; }); ticking=true; }
+      ticking=true;
+      window.requestAnimationFrame(()=>{ 
+        const r=media.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
+        const nx=Math.max(-1,Math.min(1),(x/r.width)*2-1), ny=Math.max(-1,Math.min(1),(y/r.height)*2-1);
+        const tx=Math.round(nx*10)+"px", ty=Math.round(ny*10)+"px", rx=Math.round(-ny*3)+"deg", ry=Math.round(nx*3)+"deg";
+        setVars(slide,tx,ty,rx,ry); ticking=false; 
+      });
     };
     const onLeave=e=>{ const slide=e.target.closest(".tl-slide"); reset(slide); };
-    root.addEventListener("pointermove", onMove); root.addEventListener("pointerleave", onLeave);
+    root.addEventListener("pointermove", onMove, {passive:true}); root.addEventListener("pointerleave", onLeave);
     return ()=>{ root.removeEventListener("pointermove", onMove); root.removeEventListener("pointerleave", onLeave); };
   },[]);
 
@@ -165,13 +157,13 @@ export default function Portfolio(){
     };
   }, []);
 
-  const snapTo = (i) => {
+  const snapTo = useCallback((i) => {
     const rail = railRef.current; if(!rail) return;
     const slides = [...rail.querySelectorAll(".tl-slide")]; if(!slides[i]) return;
     const target = slides[i].offsetLeft + slides[i].clientWidth / 2 - rail.clientWidth / 2;
     rail.scrollTo({ left: target, behavior: "smooth" });
     setActiveIndex(i);
-  };
+  }, []);
 
   return (<>
     {/* Loading Screen */}

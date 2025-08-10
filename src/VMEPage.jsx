@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 
 export default function VMEPage(){
   const [currentSlide, setCurrentSlide] = useState(0);
   const [lightbox, setLightbox] = useState({ open: false, src: "", alt: "" });
   
-  const galleryImages = [
+  const galleryImages = useMemo(() => [
     { src: "/screens/vme-3.jpg", alt: "VME screen 3" },
     { src: "/screens/vme-1.jpg", alt: "VME screen 1" },
     { src: "/screens/bookordefr.png", alt: "Order booking form" },
@@ -14,31 +14,42 @@ export default function VMEPage(){
     { src: "/screens/inventorymanagement.png", alt: "Inventory management" },
     { src: "/screens/ordermanagement.png", alt: "Order management" },
     { src: "/screens/productgallery.png", alt: "Product gallery" }
-  ];
+  ], []);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % galleryImages.length);
-  };
+  }, [galleryImages.length]);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
-  };
+  }, [galleryImages.length]);
 
-  const openLightbox = (src, alt) => {
+  const openLightbox = useCallback((src, alt) => {
     setLightbox({ open: true, src, alt });
     document.body.style.overflow = "hidden";
-  };
+  }, []);
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setLightbox({ open: false, src: "", alt: "" });
     document.body.style.overflow = "";
-  };
+  }, []);
 
   useEffect(() => {
     document.title = "VME Portal — Field Operations Management";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.content = "VME Portal: Field operations portal with order booking, invoicing, collections, and performance reports. Offline-first workflow for mobile teams.";
-  }, []);
+    
+    // Preload next/previous images for smoother transitions
+    const preloadImage = (src) => {
+      const img = new Image();
+      img.src = src;
+    };
+    
+    const nextIndex = (currentSlide + 1) % galleryImages.length;
+    const prevIndex = (currentSlide - 1 + galleryImages.length) % galleryImages.length;
+    preloadImage(galleryImages[nextIndex].src);
+    preloadImage(galleryImages[prevIndex].src);
+  }, [currentSlide, galleryImages]);
 
   useEffect(() => {
     if (!lightbox.open) return;
@@ -51,10 +62,14 @@ export default function VMEPage(){
   return (
     <div className="page">
       <header className="tl-nav">
-        <div className="tl-brand"><span className="tl-logo">AG</span><span className="tl-sep">/</span><span className="tl-strap">VME Portal</span></div>
+        <div className="tl-brand" onClick={() => window.location.hash = ''} style={{ cursor: 'pointer' }}>
+          <span className="tl-logo">AG</span><span className="tl-sep">/</span><span className="tl-strap">Ardon Garcia</span>
+        </div>
         <nav className="tl-links">
-          <a className="chip" href="#">Back to Portfolio</a>
-          <a className="chip" href="mailto:dev@ardongarcia.space">Request a demo</a>
+          <a className="chip" href="mailto:dev@ardongarcia.space">Email</a>
+          <a className="chip" href="/Resume_Ardon_Garcia.pdf" download>Resume</a>
+          <a className="chip" href="https://www.linkedin.com/in/ardongarcia" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="chip" href="https://github.com/ardzenn" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </header>
 
