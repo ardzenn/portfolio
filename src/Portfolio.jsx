@@ -27,6 +27,20 @@ const CASES = [
 export default function Portfolio(){
   const railRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Loading screen effect
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      document.body.classList.remove('loading');
+    }, 2000);
+    
+    return () => {
+      clearTimeout(timer);
+      document.body.classList.remove('loading');
+    };
+  }, []);
 
   // SEO: Update meta description based on active slide
   useEffect(() => {
@@ -132,6 +146,25 @@ export default function Portfolio(){
     return ()=>{ root.removeEventListener("pointermove", onMove); root.removeEventListener("pointerleave", onLeave); };
   },[]);
 
+  // Loading screen effect
+  useEffect(() => {
+    // Add loading class to body
+    document.body.classList.add('loading');
+    
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      // Remove loading class after fade out completes
+      setTimeout(() => {
+        document.body.classList.remove('loading');
+      }, 600); // Match the fade-out transition duration
+    }, 2500); // Show loading for 2.5 seconds
+
+    return () => {
+      clearTimeout(timer);
+      document.body.classList.remove('loading');
+    };
+  }, []);
+
   const snapTo = (i) => {
     const rail = railRef.current; if(!rail) return;
     const slides = [...rail.querySelectorAll(".tl-slide")]; if(!slides[i]) return;
@@ -141,6 +174,15 @@ export default function Portfolio(){
   };
 
   return (<>
+    {/* Loading Screen */}
+    <div className={`loading-screen ${!isLoading ? 'fade-out' : ''}`}>
+      <div className="loading-logo">{PROFILE.mark}</div>
+      <div className="loading-text">Loading Portfolio</div>
+      <div className="loading-bar">
+        <div className="loading-progress"></div>
+      </div>
+    </div>
+
     <header className="tl-nav">
       <div className="tl-brand"><span className="tl-logo">{PROFILE.mark}</span><span className="tl-sep">/</span><span className="tl-strap">{PROFILE.strap}</span></div>
       <nav className="tl-links">
