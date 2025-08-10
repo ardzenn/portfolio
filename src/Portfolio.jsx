@@ -21,7 +21,7 @@ const CASES = [
   { id: "ai", title: "AI Automations", brand: "Ops/Marketing",
     tags: ["n8n","AI Agents","Node.js"],
     blurb: "Lead capture → scoring → CRM enrichment, scheduled reporting, and data categorization—mix of n8n flows and small Node services.",
-    media: ["/screens/n8n.png","/screens/ai-2.jpg"] },
+    media: ["/screens/n8n.png"] },
 ];
 
 export default function Portfolio(){
@@ -177,7 +177,7 @@ export default function Portfolio(){
     {/* Loading Screen */}
     <div className={`loading-screen ${!isLoading ? 'fade-out' : ''}`}>
       <div className="loading-logo">{PROFILE.mark}</div>
-      <div className="loading-text">Loading Portfolio</div>
+      <div className="loading-text">Ardon Garcia</div>
       <div className="loading-bar">
         <div className="loading-progress"></div>
       </div>
