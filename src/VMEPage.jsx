@@ -1,18 +1,60 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function VMEPage(){
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [lightbox, setLightbox] = useState({ open: false, src: "", alt: "" });
+  
+  const galleryImages = [
+    { src: "/screens/vme-3.jpg", alt: "VME screen 3" },
+    { src: "/screens/vme-1.jpg", alt: "VME screen 1" },
+    { src: "/screens/bookordefr.png", alt: "Order booking form" },
+    { src: "/screens/checkin.png", alt: "Check-in interface" },
+    { src: "/screens/clientmasterlist.png", alt: "Client master list" },
+    { src: "/screens/companyfeed.png", alt: "Company feed dashboard" },
+    { src: "/screens/inventorymanagement.png", alt: "Inventory management" },
+    { src: "/screens/ordermanagement.png", alt: "Order management" },
+    { src: "/screens/productgallery.png", alt: "Product gallery" }
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % galleryImages.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const openLightbox = (src, alt) => {
+    setLightbox({ open: true, src, alt });
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    setLightbox({ open: false, src: "", alt: "" });
+    document.body.style.overflow = "";
+  };
+
   useEffect(() => {
     document.title = "VME Portal — Field Operations Management";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.content = "VME Portal: Field operations portal with order booking, invoicing, collections, and performance reports. Offline-first workflow for mobile teams.";
   }, []);
+
+  useEffect(() => {
+    if (!lightbox.open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") closeLightbox();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox.open]);
   return (
     <div className="page">
       <header className="tl-nav">
         <div className="tl-brand"><span className="tl-logo">AG</span><span className="tl-sep">/</span><span className="tl-strap">VME Portal</span></div>
         <nav className="tl-links">
           <a className="chip" href="#">Back to Portfolio</a>
-          <a className="chip" href="mailto:ardongadgarcia@gmail.com">Request a demo</a>
+          <a className="chip" href="mailto:dev@ardongarcia.space">Request a demo</a>
         </nav>
       </header>
 
@@ -22,7 +64,7 @@ export default function VMEPage(){
               <p>From order booking to performance reports — a single portal for field and back-office teams.
                  Real-time chat, notifications, and analytics dashboard. Built with Node.js, Express, and MongoDB. Contact for full demo to see all features.</p>
           <div className="cta-row">
-            <a className="btn" href="mailto:ardongadgarcia@gmail.com">Request a demo</a>
+            <a className="btn" href="mailto:dev@ardongarcia.space">Request a demo</a>
             <a className="btn outline" href="#contact">Contact</a>
           </div>
         </div>
@@ -55,9 +97,30 @@ export default function VMEPage(){
 
       <section className="section">
         <h2>Gallery</h2>
-        <div className="gallery">
-          <img src="/screens/vme-3.jpg" alt="VME screen 3" />
-          <img src="/screens/vme-1.jpg" alt="VME screen 1" />
+        <div className="slideshow">
+          <div className="slideshow-container">
+            <img 
+              src={galleryImages[currentSlide].src} 
+              alt={galleryImages[currentSlide].alt}
+              className="slideshow-image"
+              onClick={() => openLightbox(galleryImages[currentSlide].src, galleryImages[currentSlide].alt)}
+              style={{ cursor: "pointer" }}
+            />
+            <button className="slideshow-btn prev" onClick={prevSlide}>‹</button>
+            <button className="slideshow-btn next" onClick={nextSlide}>›</button>
+          </div>
+          <div className="slideshow-dots">
+            {galleryImages.map((_, index) => (
+              <button
+                key={index}
+                className={`slideshow-dot ${index === currentSlide ? 'active' : ''}`}
+                onClick={() => setCurrentSlide(index)}
+              />
+            ))}
+          </div>
+          <div className="slideshow-caption">
+            {galleryImages[currentSlide].alt} ({currentSlide + 1} of {galleryImages.length})
+          </div>
         </div>
       </section>
 
@@ -65,7 +128,7 @@ export default function VMEPage(){
         <div>
           <h2>Contact</h2>
           <p>Tell me about your team and use-case. I’ll reply with a short plan and options.</p>
-          <p><a href="mailto:ardongadgarcia@gmail.com">ardongadgarcia@gmail.com</a></p>
+          <p><a href="mailto:dev@ardongarcia.space">dev@ardongarcia.space</a></p>
         </div>
         <form onSubmit={(e)=>{ e.preventDefault(); alert('Thanks! I’ll get back to you.'); }}>
           <input placeholder="Your name" required />
@@ -77,6 +140,15 @@ export default function VMEPage(){
       </section>
 
       <footer className="tl-foot">© {new Date().getFullYear()} VME Portal · Ardon Garcia</footer>
+
+      {lightbox.open && (
+        <div className="lb" onClick={closeLightbox} aria-modal="true" role="dialog">
+          <div className="lb-inner" onClick={(e)=>e.stopPropagation()}>
+            <button className="lb-x" onClick={closeLightbox} aria-label="Close">×</button>
+            <img className="lb-img" src={lightbox.src} alt={lightbox.alt} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

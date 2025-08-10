@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const PROFILE = {
-  email: "ardongadgarcia@gmail.com",
+  email: "dev@ardongarcia.space",
   resume: "/Resume_Ardon_Garcia.pdf",
   github: "https://github.com/ardzenn",
   linkedin: "https://www.linkedin.com/in/ardongarcia",
@@ -13,7 +13,7 @@ const CASES = [
   { id: "vme", title: "VME Portal", brand: "Vintel Med",
     tags: ["Node.js","Express","MongoDB","Socket.IO","EJS","Chart.js"],
     blurb: "Field operations portal with order booking, invoicing, collections, and performance reports. Real-time chat, notifications, and analytics dashboard. Role-based access with admin tools. Contact for full demo.",
-    media: ["/screens/vme-1.jpg","/screens/vme-2.jpg","/screens/vme-3.jpg"] },
+    media: ["/screens/vme-1.jpg","/screens/vme-2.jpg","/screens/vme-3.jpg","/screens/bookordefr.png","/screens/checkin.png","/screens/clientmasterlist.png","/screens/companyfeed.png","/screens/inventorymanagement.png","/screens/ordermanagement.png","/screens/productgallery.png"] },
   { id: "bizcore", title: "BizCore", brand: "SME Ops",
     tags: ["React","TypeScript","Express","PostgreSQL","Drizzle ORM","Tailwind CSS"],
     blurb: "Modern POS system and business dashboard with real-time analytics, product management, and multi-business support. Built with React, TypeScript, and PostgreSQL.",

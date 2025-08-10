@@ -54,7 +54,7 @@ export default function BizCorePage() {
     // Send email using mailto link
     const subject = "BizCore Demo Request";
     const body = `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\n\nI'm interested in trying BizCore. Please send me setup instructions.`;
-    const mailtoLink = `mailto:ardongadgarcia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoLink = `mailto:dev@ardongarcia.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     
     // Open email client
     window.open(mailtoLink);
@@ -212,7 +212,7 @@ export default function BizCorePage() {
            
            <div className="bc-footer-bottom">
              <p>&copy; 2025 BizCore · Ardon Garcia</p>
-             <a href="mailto:ardongadgarcia@gmail.com" className="bc-footer-contact">Contact</a>
+             <a href="mailto:dev@ardongarcia.space" className="bc-footer-contact">Contact</a>
            </div>
          </div>
        </footer>
