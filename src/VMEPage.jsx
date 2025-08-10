@@ -18,9 +18,9 @@ export default function VMEPage(){
 
       <section className="hero">
         <div>
-          <h1>VME Portal</h1>
-          <p>From order booking to performance reports — a single portal for field and back-office teams.
-             Real-time chat, notifications, and analytics dashboard. Built with Node.js, Express, and MongoDB.</p>
+                        <h1>VME Portal</h1>
+              <p>From order booking to performance reports — a single portal for field and back-office teams.
+                 Real-time chat, notifications, and analytics dashboard. Built with Node.js, Express, and MongoDB. Contact for full demo to see all features.</p>
           <div className="cta-row">
             <a className="btn" href="mailto:ardongadgarcia@gmail.com">Request a demo</a>
             <a className="btn outline" href="#contact">Contact</a>

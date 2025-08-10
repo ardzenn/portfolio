@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 const PROFILE = {
   email: "ardongadgarcia@gmail.com",
   resume: "/Resume_Ardon_Garcia.pdf",
-  github: "https://github.com/<YOUR_GITHUB>",
+  github: "https://github.com/ardzenn",
   linkedin: "https://www.linkedin.com/in/ardongarcia",
   mark: "AG",
   strap: "Ardon Garcia",
@@ -12,7 +12,7 @@ const PROFILE = {
 const CASES = [
   { id: "vme", title: "VME Portal", brand: "Vintel Med",
     tags: ["Node.js","Express","MongoDB","Socket.IO","EJS","Chart.js"],
-    blurb: "Field operations portal with order booking, invoicing, collections, and performance reports. Real-time chat, notifications, and analytics dashboard. Role-based access with admin tools.",
+    blurb: "Field operations portal with order booking, invoicing, collections, and performance reports. Real-time chat, notifications, and analytics dashboard. Role-based access with admin tools. Contact for full demo.",
     media: ["/screens/vme-1.jpg","/screens/vme-2.jpg","/screens/vme-3.jpg"] },
   { id: "bizcore", title: "BizCore", brand: "SME Ops",
     tags: ["React","TypeScript","Express","PostgreSQL","Drizzle ORM","Tailwind CSS"],
