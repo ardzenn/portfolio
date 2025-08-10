@@ -19,8 +19,8 @@ const CASES = [
     blurb: "Modern POS system and business dashboard with real-time analytics, product management, and multi-business support. Built with React, TypeScript, and PostgreSQL.",
     media: ["/screens/bizcore-1.png","/screens/bizcore-2.png"] },
   { id: "ai", title: "AI Automations", brand: "Ops/Marketing",
-    tags: ["n8n","AI Agents","Node.js"],
-    blurb: "Lead capture → scoring → CRM enrichment, scheduled reporting, and data categorization—mix of n8n flows and small Node services.",
+    tags: ["n8n","Node.js","Google Sheets API"],
+    blurb: "Automated multi-platform social media analytics—pulls Facebook, Twitter, and LinkedIn data weekly, formats it, and delivers a unified report via Google Sheets and email.",
     media: ["/screens/n8n.png"] },
 ];
 
