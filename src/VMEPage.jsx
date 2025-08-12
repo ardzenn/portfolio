@@ -191,7 +191,7 @@ export default function VMEPage(){
             <button className="lb-x" onClick={closeAboutModal} aria-label="Close">×</button>
             <div className="about-content">
               <h2>Ardon Garcia</h2>
-              <p className="subtitle">NHA Building 3 Residence 2, Barangay 175, Caloocan City</p>
+              <p className="subtitle">NHA Camarin Barangay 175 Caloocan City</p>
               
               <div className="about-section">
                 <h3>Executive Summary</h3>

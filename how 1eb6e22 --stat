@@ -1,0 +1,39 @@
+[33mcommit 1eb6e22f46585f616eb8136a62ba258bbeae9eff[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Ardon <ardongadgarcia@gmail.com>
+Date:   Mon Aug 11 09:04:07 2025 +0800
+
+    fixed preview
+
+[1mdiff --git a/index.html b/index.html[m
+[1mindex e5f638c..ee1c096 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -3,13 +3,13 @@[m
+   <head>[m
+     <meta charset="UTF-8" />[m
+     <meta name="viewport" content="width=device-width, initial-scale=1" />[m
+[31m-    <title>Ardon Garcia — Portfolio</title>[m
+[31m-    <meta name="description" content="Ardon Garcia — Web/Mobile Developer & AI Automation. VME Portal, BizCore, AI systems." />[m
+[32m+[m[32m    <title>AG / Ardon Garcia</title>[m
+[32m+[m[32m    <meta name="description" content="AG / Ardon Garcia — Modern builds with automation. VME Portal, BizCore, AI workflows." />[m
+     <link rel="canonical" href="https://ardongarcia.com" />[m
+     [m
+     <!-- Open Graph -->[m
+[31m-    <meta property="og:title" content="Ardon Garcia — Portfolio" />[m
+[31m-    <meta property="og:description" content="Modern builds with automation. VME Portal, BizCore, AI workflows." />[m
+[32m+[m[32m    <meta property="og:title" content="AG / Ardon Garcia" />[m
+[32m+[m[32m    <meta property="og:description" content="AG / Ardon Garcia — Modern builds with automation. VME Portal, BizCore, AI workflows." />[m
+     <meta property="og:image" content="/og-image.jpg" />[m
+     <meta property="og:url" content="https://ardongarcia.com" />[m
+     <meta property="og:type" content="website" />[m
+[36m@@ -17,8 +17,8 @@[m
+     [m
+     <!-- Twitter Cards -->[m
+     <meta name="twitter:card" content="summary_large_image" />[m
+[31m-    <meta name="twitter:title" content="Ardon Garcia — Portfolio" />[m
+[31m-    <meta name="twitter:description" content="Modern builds with automation. VME Portal, BizCore, AI workflows." />[m
+[32m+[m[32m    <meta name="twitter:title" content="AG / Ardon Garcia" />[m
+[32m+[m[32m    <meta name="twitter:description" content="AG / Ardon Garcia — Modern builds with automation. VME Portal, BizCore, AI workflows." />[m
+     <meta name="twitter:image" content="/og-image.jpg" />[m
+     <meta name="twitter:creator" content="@ardongarcia" />[m
+     [m

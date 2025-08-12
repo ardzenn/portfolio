@@ -1,13 +1,25 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import siteData from "./siteData.js";
 
 const PROFILE = {
-  email: "dev@ardongarcia.space",
+  email: "ardongadgarcia@gmail.com",
   resume: "/Resume_Ardon_Garcia.pdf",
   github: "https://github.com/ardzenn",
   linkedin: "https://www.linkedin.com/in/ardongarcia",
   mark: "AG",
   strap: "Ardon Garcia",
 };
+
+const SECTIONS = [
+  { id: "hero", title: "Welcome", type: "hero" },
+  { id: "offer", title: "What I Offer", type: "offer" },
+  { id: "services", title: "Services", type: "services" },
+  { id: "projects", title: "Projects", type: "projects" },
+  { id: "testimonials", title: "Testimonials", type: "testimonials" },
+  { id: "pricing", title: "Pricing", type: "pricing" },
+  { id: "billboard", title: "Get Started", type: "billboard" },
+  { id: "contact", title: "Contact", type: "contact" }
+];
 
 const CASES = [
   { id: "vme", title: "VME Portal", brand: "Vintel Med",
@@ -166,6 +178,120 @@ export default function Portfolio(){
     setActiveIndex(i);
   }, []);
 
+  // Add keyboard navigation for sections
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevIndex = Math.max(0, activeIndex - 1);
+        snapTo(prevIndex);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextIndex = Math.min(SECTIONS.length - 1, activeIndex + 1);
+        snapTo(nextIndex);
+      }
+    };
+
+    // Only add keyboard navigation if not in a lightbox or modal
+    if (!lightbox.open && !aboutModal) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeIndex, lightbox.open, aboutModal, snapTo]);
+
+  // Hash navigation support
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1);
+      const sectionIndex = SECTIONS.findIndex(s => s.id === hash);
+      if (sectionIndex !== -1) {
+        snapTo(sectionIndex);
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    // Check initial hash
+    handleHashChange();
+
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [snapTo]);
+
+  // Currency conversion functionality
+  useEffect(() => {
+    const EX_RATE = siteData.pricing?.exchangeRatePHPperUSD || 56;
+    let currentCurrency = ((navigator.language || '').toLowerCase().includes('en-us')) ? 'USD' : 'PHP';
+
+    const fmtPHP = n => `₱${Number(n).toLocaleString('en-PH')}`;
+    const fmtUSD = n => `$${Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+
+    function convert(phpAmount) {
+      return currentCurrency === 'PHP' ? fmtPHP(phpAmount) : fmtUSD(Math.round(phpAmount / EX_RATE));
+    }
+
+    function renderPrices() {
+      document.querySelectorAll('[data-price-php]').forEach(el => {
+        const php = Number(el.getAttribute('data-price-php') || '0');
+        if (el.tagName === 'SPAN') {
+          el.textContent = convert(php);
+        } else {
+          const priceText = convert(php);
+          if (el.textContent.includes('Starts at')) {
+            el.innerHTML = `Starts at ${priceText}`;
+          } else if (el.textContent.includes('/ month')) {
+            el.innerHTML = `${priceText} / month`;
+          } else if (el.textContent.includes('one-time')) {
+            el.innerHTML = `${priceText} one-time`;
+          } else {
+            el.textContent = priceText;
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-note-php]').forEach(el => {
+        const php = Number(el.getAttribute('data-note-php') || '0');
+        el.textContent = currentCurrency === 'PHP'
+          ? `+ typical hosting ~${fmtPHP(php)}/mo`
+          : `+ typical hosting ~${fmtUSD(Math.round(php / EX_RATE))}/mo`;
+      });
+
+      document.querySelectorAll('.currency-btn').forEach(b => 
+        b.classList.toggle('active', b.dataset.currency === currentCurrency)
+      );
+
+      // Also convert inline prices inside collapsibles
+      document.querySelectorAll('.inline-price[data-price-php]').forEach(el => {
+        const php = Number(el.getAttribute('data-price-php') || '0');
+        el.textContent = currentCurrency === 'PHP' 
+          ? `₱${php.toLocaleString('en-PH')}` 
+          : `$${Math.round(php / EX_RATE).toLocaleString('en-US')}`;
+      });
+    }
+
+    function setupCurrencyToggle() {
+      const currencyBtns = document.querySelectorAll('.currency-btn');
+      currencyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCurrency = btn.dataset.currency;
+          renderPrices();
+        });
+      });
+    }
+
+    // Initial setup
+    setTimeout(() => {
+      setupCurrencyToggle();
+      renderPrices();
+    }, 100);
+
+    return () => {
+      // Cleanup event listeners
+      document.querySelectorAll('.currency-btn').forEach(btn => {
+        btn.removeEventListener('click', () => {});
+      });
+    };
+  }, [activeIndex]); // Re-run when pricing section becomes active
+
   const openAboutModal = useCallback(() => {
     setAboutModal(true);
     document.body.style.overflow = "hidden";
@@ -185,6 +311,414 @@ export default function Portfolio(){
     return () => window.removeEventListener("keydown", onKey);
   }, [aboutModal, closeAboutModal]);
 
+  const renderSection = (section, idx) => {
+    switch (section.type) {
+      case "hero":
+        return renderHeroSection();
+      case "offer":
+        return renderOfferSection();
+      case "services":
+        return renderServicesSection();
+      case "projects":
+        return renderProjectsSection();
+      case "testimonials":
+        return renderTestimonialsSection();
+      case "pricing":
+        return renderPricingSection();
+      case "billboard":
+        return renderBillboardSection();
+      case "contact":
+        return renderContactSection();
+      default:
+        return <div>Unknown section type</div>;
+    }
+  };
+
+  const renderHeroSection = () => (
+    <div className="hero-content">
+      <div className="hero-text">
+        <h1>{siteData.brand.name}</h1>
+        <p className="hero-role">{siteData.brand.role}</p>
+        <p className="hero-location">{siteData.brand.location}</p>
+        <p className="hero-tagline">{siteData.brand.tagline}</p>
+        <div className="hero-ctas">
+          <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{siteData.brand.ctaPrimary}</a>
+          <button onClick={() => snapTo(3)} className="btn-secondary">{siteData.brand.ctaSecondary}</button>
+        </div>
+        <p className="hero-quick-cta">Need a quick one-page site? I can ship in days.</p>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-image">
+          <img src="/screens/ardongarcia.png" alt="Ardon Garcia" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderOfferSection = () => (
+    <>
+      <div className="slide-media offer-media">
+        <div className="offer-visual">
+          <div className="code-mockup">
+            <div className="code-header">
+              <div className="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div className="code-title">index.html</div>
+            </div>
+            <div className="code-body">
+              <div className="code-line"><span className="code-tag">&lt;!DOCTYPE</span> <span className="code-attr">html</span><span className="code-tag">&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;html</span> <span className="code-attr">lang="en"</span><span className="code-tag">&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;head&gt;</span></div>
+              <div className="code-line indent"><span className="code-tag">&lt;meta</span> <span className="code-attr">charset="UTF-8"</span><span className="code-tag">&gt;</span></div>
+              <div className="code-line indent"><span className="code-tag">&lt;title&gt;</span>Your Site<span className="code-tag">&lt;/title&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;/head&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;body&gt;</span></div>
+              <div className="code-line indent"><span className="code-tag">&lt;h1&gt;</span>Beautiful & Fast<span className="code-tag">&lt;/h1&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;/body&gt;</span></div>
+              <div className="code-line"><span className="code-tag">&lt;/html&gt;</span></div>
+            </div>
+          </div>
+          <div className="floating-icons">
+            <div className="icon-badge">⚡</div>
+            <div className="icon-badge">📱</div>
+            <div className="icon-badge">🔒</div>
+          </div>
+        </div>
+        <div className="media-fg" aria-hidden></div>
+        <div className="media-gloss"></div>
+      </div>
+      <div className="slide-info">
+        <div className="section-overline">{siteData.offer.overline}</div>
+        <h2 className="slide-title"><span className="title-accent"></span>{siteData.offer.title}</h2>
+        <p className="slide-blurb">{siteData.offer.blurb}</p>
+        <div className="offer-bullets">
+          {siteData.offer.bullets.map((bullet, i) => (
+            <div key={i} className="offer-bullet">
+              <div className="bullet-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <strong>{bullet.title}</strong>
+                <span>{bullet.text}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="offer-badges">
+          {siteData.offer.badges.map((badge, i) => (
+            <span key={i} className="use-case-badge">{badge}</span>
+          ))}
+        </div>
+        <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{siteData.offer.button}</a>
+      </div>
+    </>
+  );
+
+  const renderServicesSection = () => (
+    <div className="services-content">
+      <div className="services-header">
+        <div className="section-overline">{siteData.services.overline}</div>
+        <h2 className="section-title">{siteData.services.title}</h2>
+        <p className="section-intro">{siteData.services.intro}</p>
+      </div>
+      <div className="services-grid">
+        {siteData.services.items.map((service, i) => (
+          <a key={i} href={service.link} className="service-card">
+            <div className="service-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                <path d="M9 9h6v6H9z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderProjectsSection = () => (
+    <div className="projects-content">
+      <div className="projects-header">
+        <div className="section-overline">{siteData.projects.overline}</div>
+        <h2 className="section-title">{siteData.projects.title}</h2>
+      </div>
+      <div className="projects-grid">
+        {CASES.map((project, i) => (
+          <div key={project.id} className="project-card">
+            <div className="project-media" onClick={() => {
+              if (project.id === 'vme') {
+                window.location.hash = 'vme';
+              } else if (project.id === 'bizcore') {
+                window.location.hash = 'bizcore';
+              } else {
+                openLightbox(project.id, 0);
+              }
+            }}>
+              <img src={project.media[0]} alt={`${project.title} preview`} loading="lazy" />
+              <div className="project-overlay">
+                <span>View Project</span>
+              </div>
+            </div>
+            <div className="project-info">
+              <h3>{project.title}</h3>
+              <p>{project.blurb}</p>
+              <div className="project-tags">
+                {project.tags.slice(0, 3).map(tag => (
+                  <span key={tag} className="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderTestimonialsSection = () => (
+    <div className="testimonials-content">
+      <div className="testimonials-header">
+        <div className="section-overline">TESTIMONIALS</div>
+        <h2 className="section-title">What Clients Say</h2>
+      </div>
+      <div className="testimonials-grid">
+        {siteData.testimonials.map((testimonial, i) => (
+          <div key={i} className="testimonial-card">
+            <div className="testimonial-quote">"{testimonial.quote}"</div>
+            <div className="testimonial-author">
+              <strong>{testimonial.author}</strong>
+              <span>{testimonial.role}, {testimonial.company}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderPricingSection = () => (
+    <div className="pricing-content">
+      <div className="pricing-header">
+        <div className="section-overline">{siteData.pricing.overline}</div>
+        <h2 className="section-title">{siteData.pricing.title}</h2>
+        <div className="currency-switch">
+          <button data-currency="PHP" className="currency-btn active">PHP ₱</button>
+          <button data-currency="USD" className="currency-btn">USD $</button>
+        </div>
+        <div className="trust-strip">14-day bug-fix warranty • Sub-second performance targets</div>
+        <p className="pricing-note">{siteData.pricing.note}</p>
+        <p className="pricing-helper">Not sure which plan to choose? Start with the Starter Website—upgrade anytime.</p>
+      </div>
+      <div className="pricing-grid">
+        {siteData.pricing.plans.map((plan, i) => (
+          <div key={i} className={`pricing-card ${plan.featured ? 'featured' : ''}`}>
+            {plan.featured && <div className="featured-badge">Most Popular</div>}
+            <h3>{plan.name}</h3>
+            <p className="plan-best-for">
+              Best for: {
+                plan.name === 'Starter Website' ? 'Portfolios, Wedding/RSVP, Events' :
+                plan.name === 'Lump Sum' ? 'Small Business Sites' :
+                plan.name === 'Monthly Care' ? 'Ongoing Updates & Support' :
+                plan.name === 'eCommerce' ? 'Online Stores' : ''
+              }
+            </p>
+            <div className="pricing-price">
+              {plan.priceType === 'starts' ? `Starts at ` : ''}
+              <span data-price-php={plan.price}></span>
+              {plan.priceType === 'month' ? ' / month' : plan.priceType === 'one-time' ? ' one-time' : ''}
+            </div>
+            <p className="pricing-subtext" 
+               {...((plan.name === 'Lump Sum' || plan.name === 'Starter Website') ? { 'data-note-php': plan.subtext } : {})}>
+              {(plan.name === 'Lump Sum' || plan.name === 'Starter Website') ? '+ typical hosting ~₱1,500/mo' : plan.subtext}
+            </p>
+            <ul className="pricing-features">
+              {plan.features.map((feature, j) => (
+                <li key={j} className={feature.ok === false ? 'disabled' : feature.ok === 'add' ? 'addon' : 'included'}>
+                  <span className="feature-icon">
+                    {feature.ok === false ? '×' : feature.ok === 'add' ? '+' : '✓'}
+                  </span>
+                  {feature.label}
+                </li>
+              ))}
+            </ul>
+            
+            {plan.name === 'Starter Website' && (
+              <details className="plan-collapsible" data-plan="starter" aria-label="Starter Website details">
+                <summary>
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15l-7-7h14z"/></svg>
+                  Scope & Timeline
+                </summary>
+                <div className="collapsible-body">
+                  <h4>What's included</h4>
+                  <ul>
+                    <li>Up to <strong>3 pages</strong> (e.g., Home, About, Contact)</li>
+                    <li><strong>Custom responsive design</strong> (no templates)</li>
+                    <li><strong>Basic SEO</strong>: titles/meta, OG tags, sitemap, robots.txt</li>
+                    <li><strong>Fast & secure</strong> static build (HTML/CSS/JS), WebP + lazy-load</li>
+                    <li><strong>Contact form</strong> (AJAX + mailto fallback)</li>
+                    <li><strong>1 round of revisions</strong> (send one consolidated list)</li>
+                    <li><strong>Analytics-ready</strong> (GA4 hook—client provides ID)</li>
+                    <li><strong>14-day bug-fix warranty</strong> after launch</li>
+                  </ul>
+
+                  <p className="muted"><em>Not included:</em> domain, hosting, copywriting, logo/brand, advanced SEO, CMS/blog, complex animations/integrations.</p>
+
+                  <h4>Timeline (7–10 working days)</h4>
+                  <ol>
+                    <li><strong>Day 0:</strong> Kickoff + content handoff</li>
+                    <li><strong>Day 1–2:</strong> Wireframe & visual direction</li>
+                    <li><strong>Day 3–6:</strong> Build + performance pass</li>
+                    <li><strong>Day 7:</strong> Review (1 batched feedback list)</li>
+                    <li><strong>Day 8–9:</strong> Revisions</li>
+                    <li><strong>Day 10:</strong> Launch & handoff</li>
+                  </ol>
+                  <p className="muted">Timeline assumes content is ready on Day 0.</p>
+
+                  <h4>Add-ons</h4>
+                  <ul>
+                    <li>Extra page: <span data-price-php="4000" className="inline-price"></span> / page</li>
+                    <li>Blog/CMS setup: <span data-price-php="15000" className="inline-price"></span></li>
+                    <li>Copywriting: <span data-price-php="1500" className="inline-price"></span> / page</li>
+                    <li>Logo/brand refresh (starter): <span data-price-php="5000" className="inline-price"></span></li>
+                    <li>Basic SEO boost: <span data-price-php="8000" className="inline-price"></span></li>
+                    <li>Analytics + cookie banner: <span data-price-php="3000" className="inline-price"></span></li>
+                    <li>Hosting/domain setup (excl. fees): <span data-price-php="2000" className="inline-price"></span></li>
+                    <li>Rush (≤5 business days): +30%</li>
+                    <li>Ongoing Care Plan: <span data-price-php="5500" className="inline-price"></span> / month</li>
+                  </ul>
+
+                  <h4>Payment & revisions</h4>
+                  <p><strong>Payment:</strong> 50% deposit to start, 50% before launch.</p>
+                  <p><strong>Revision policy:</strong> 1 round included (batched list). Extra rounds or major scope changes: <span data-price-php="2000" className="inline-price"></span> / round.</p>
+
+                  <div className="mini-cta">
+                    <a href="#contact" className="button button-outline">Book the Starter Website</a>
+                    <p className="trust">Remote-first • Serving clients worldwide • UTC+8</p>
+                  </div>
+                </div>
+              </details>
+            )}
+            
+            <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{plan.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderBillboardSection = () => (
+    <div className="billboard-content">
+      <div className="billboard-bg">
+        <svg viewBox="0 0 1200 200" className="wave-bg">
+          <path d="M0,100 C150,200 350,0 600,100 C850,200 1050,0 1200,100 L1200,200 L0,200 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div className="billboard-text">
+        <h2>{siteData.billboard.title}</h2>
+        <a href={`mailto:${siteData.brand.email}`} className="btn-primary large">{siteData.billboard.button}</a>
+      </div>
+    </div>
+  );
+
+  const [contactForm, setContactForm] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [contactStatus, setContactStatus] = useState('');
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setContactStatus('sending');
+    
+    try {
+      // AJAX submission would go here
+      // For now, we'll simulate and fallback to mailto
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Fallback to mailto
+      const subject = encodeURIComponent(`Contact from ${contactForm.name}`);
+      const body = encodeURIComponent(`Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\nMessage:\n${contactForm.message}`);
+      window.location.href = `mailto:${siteData.brand.email}?subject=${subject}&body=${body}`;
+      
+      setContactStatus('success');
+      setContactForm({ name: '', email: '', message: '' });
+    } catch (error) {
+      setContactStatus('error');
+    }
+  };
+
+  const renderContactSection = () => (
+    <div className="contact-content">
+      <div className="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Ready to start your project? Let's discuss your needs and create something amazing together.</p>
+        <div className="contact-details">
+          <div className="contact-item">
+            <strong>Email</strong>
+            <span>{siteData.brand.email}</span>
+          </div>
+          <div className="contact-item">
+            <strong>Phone</strong>
+            <span>{siteData.brand.phone}</span>
+          </div>
+          <div className="contact-item">
+            <strong>Location</strong>
+            <span>{siteData.brand.location}</span>
+          </div>
+          <div className="contact-item">
+            <strong>Timezone</strong>
+            <span>{siteData.brand.timezone}</span>
+          </div>
+        </div>
+      </div>
+      <form className="contact-form" onSubmit={handleContactSubmit}>
+        <div className="form-group">
+          <label htmlFor="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            value={contactForm.name}
+            onChange={(e) => setContactForm(prev => ({...prev, name: e.target.value}))}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            value={contactForm.email}
+            onChange={(e) => setContactForm(prev => ({...prev, email: e.target.value}))}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            rows="5"
+            value={contactForm.message}
+            onChange={(e) => setContactForm(prev => ({...prev, message: e.target.value}))}
+            required
+          ></textarea>
+        </div>
+        <button type="submit" className="btn-primary" disabled={contactStatus === 'sending'}>
+          {contactStatus === 'sending' ? 'Sending...' : 'Send Message'}
+        </button>
+        {contactStatus === 'success' && (
+          <p className="form-status success">Message sent successfully!</p>
+        )}
+        {contactStatus === 'error' && (
+          <p className="form-status error">Failed to send message. Please try again.</p>
+        )}
+      </form>
+    </div>
+  );
+
   return (<>
     {/* Loading Screen */}
     <div className={`loading-screen ${!isLoading ? 'fade-out' : ''}`}>
@@ -198,10 +732,12 @@ export default function Portfolio(){
     <header className="tl-nav">
       <div className="tl-brand"><span className="tl-logo">{PROFILE.mark}</span><span className="tl-sep">/</span><span className="tl-strap">{PROFILE.strap}</span></div>
       <nav className="tl-links">
-        <a className="chip" href={`mailto:${PROFILE.email}`}>Email</a>
+        <button className="chip" onClick={() => snapTo(1)}>What I Offer</button>
+        <button className="chip" onClick={() => snapTo(2)}>Services</button>
+        <button className="chip" onClick={() => snapTo(3)}>Projects</button>
+        <button className="chip" onClick={() => snapTo(5)}>Pricing</button>
+        <button className="chip" onClick={() => snapTo(7)}>Contact</button>
         <button className="chip" onClick={openAboutModal}>About Me</button>
-        <a className="chip" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a className="chip" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </header>
 
@@ -212,46 +748,17 @@ export default function Portfolio(){
     </div>
 
     <nav className="tl-dots" aria-label="Slide navigation">
-      {CASES.map((c,i)=>(
-        <button key={c.id} className={`dot ${i===activeIndex?"is-active":""}`} aria-label={`Go to ${c.title}`}
+      {SECTIONS.map((s,i)=>(
+        <button key={s.id} className={`dot ${i===activeIndex?"is-active":""}`} aria-label={`Go to ${s.title}`}
           aria-current={i===activeIndex?"true":"false"} onClick={(e)=>{ e.stopPropagation(); snapTo(i); }} />
       ))}
     </nav>
 
     <main className="tl-wrap tl-wrap--slides">
-      <section className="tl-rail" ref={railRef} aria-label="Work">
-        {CASES.map((c,idx)=>(
-          <article className={`tl-slide ${idx===activeIndex?"is-active":""}`} data-group={c.id} key={c.id}>
-            <div className="slide-media" onClick={() => {
-              if (c.id === 'vme') {
-                window.location.hash = 'vme';
-              } else if (c.id === 'bizcore') {
-                window.location.hash = 'bizcore';
-              } else {
-                openLightbox(c.id, 0);
-              }
-            }} role="button" tabIndex={0}>
-              <img src={c.media[0]} alt={`${c.title} hero`} loading="lazy" />
-              <div className="media-fg" aria-hidden></div>
-              <div className="media-gloss"></div>
-            </div>
-            <div className="slide-info">
-              <h2 className="slide-title"><span className="title-accent"></span>{c.title}</h2>
-              <div className="slide-meta">
-                <div><span className="muted">Brand</span><strong>{c.brand}</strong></div>
-                <div><span className="muted">Stack</span><strong>{c.tags.join(" · ")}</strong></div>
-              </div>
-              <p className="slide-blurb">{c.blurb}</p>
-              {c.media.length>1 && (
-                <div className="slide-thumbs">
-                  {c.media.slice(1,5).map((src,i)=>(
-                    <button className="thumb" key={src} onClick={()=>openLightbox(c.id, i+1)} aria-label={`Open ${c.title} image ${i+2}`}>
-                      <img src={src} alt="" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+      <section className="tl-rail" ref={railRef} aria-label="Portfolio">
+        {SECTIONS.map((section,idx)=>(
+          <article className={`tl-slide ${idx===activeIndex?"is-active":""}`} data-group={section.id} key={section.id} id={section.id}>
+            {renderSection(section, idx)}
           </article>
         ))}
       </section>
@@ -268,7 +775,13 @@ export default function Portfolio(){
       )}
     </main>
 
-    <footer className="tl-foot">© {new Date().getFullYear()} Ardon Garcia — React + Vite</footer>
+    <footer className="tl-foot">
+      © {new Date().getFullYear()} Ardon Garcia — React + Vite
+      <br />
+      <small>{siteData.brand.tagline}</small>
+      <br />
+      <small>Need a quick one-page site? I can ship in days.</small>
+    </footer>
 
     {/* About Me Modal */}
     {aboutModal && (
@@ -277,7 +790,7 @@ export default function Portfolio(){
           <button className="lb-x" onClick={closeAboutModal} aria-label="Close">×</button>
           <div className="about-content">
             <h2>Ardon Garcia</h2>
-            <p className="subtitle">NHA Building 3 Residence 2, Barangay 175, Caloocan City</p>
+            <p className="subtitle">NHA Camarin Barangay 175 Caloocan City</p>
             
             <div className="about-section">
               <h3>Executive Summary</h3>
