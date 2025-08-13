@@ -90,6 +90,8 @@ export default function Portfolio(){
     let startX = 0;
     let startScroll = 0;
     let hasMoved = false;
+    let scrollTimeout = null;
+    
     const onPointerDown=e=>{ 
       // Don't start dragging if clicking on interactive elements
       if(e.target.closest("button") || 
@@ -123,13 +125,38 @@ export default function Portfolio(){
       isDragging=false; 
       el.style.cursor=""; 
     };
+    
+    // Add scroll event listener to handle fast scrolling
+    const onScroll = (e) => {
+      // Clear any existing timeout
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+      
+      // Add a class to indicate scrolling
+      el.classList.add('is-scrolling');
+      document.body.classList.add('is-scrolling');
+      
+      // Remove the class after scrolling stops
+      scrollTimeout = setTimeout(() => {
+        el.classList.remove('is-scrolling');
+        document.body.classList.remove('is-scrolling');
+      }, 150);
+    };
+    
     el.addEventListener("pointerdown", onPointerDown);
     el.addEventListener("pointermove", onPointerMove);
     el.addEventListener("pointerup", onPointerUp);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    
     return ()=>{ 
       el.removeEventListener("pointerdown", onPointerDown); 
       el.removeEventListener("pointermove", onPointerMove);
       el.removeEventListener("pointerup", onPointerUp);
+      el.removeEventListener("scroll", onScroll);
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
     };
   },[]);
 
@@ -769,7 +796,7 @@ export default function Portfolio(){
 
     <div className="tl-marquee" aria-hidden>
       <div className="tl-marquee-track">
-        {Array.from({length:8}).map((_,i)=>(<span key={i}>DESIGN · BUILD · AUTOMATE ·</span>))}
+        {Array.from({length:4}).map((_,i)=>(<span key={i}>DESIGN · BUILD · AUTOMATE ·</span>))}
       </div>
     </div>
 

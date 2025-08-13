@@ -219,6 +219,10 @@ img,video{ display:block; max-width:100% }
   border-bottom:1px solid rgba(229, 231, 235, 0.6); 
   overflow:hidden;
   background:linear-gradient(90deg, var(--surface) 0%, rgba(248, 250, 252, 0.8) 100%);
+  position: relative;
+  will-change: transform;
+  contain: layout style paint;
+  isolation: isolate;
 }
 .tl-marquee-track{
   display:flex; gap:48px; align-items:center; height:44px;
@@ -226,14 +230,23 @@ img,video{ display:block; max-width:100% }
   color:var(--text-muted); 
   white-space:nowrap; 
   padding:0 32px;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 .tl-marquee span{ 
   letter-spacing:0.15em; 
   font-size:13px; 
   font-weight:500;
   font-family: "JetBrains Mono", monospace;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
-@keyframes tl-slide{ to{ transform:translateX(-50%) } }
+@keyframes tl-slide{ 
+  from { transform: translateX(0) translateZ(0); }
+  to { transform: translateX(-50%) translateZ(0); } 
+}
 
 /* Slides wrapper */
 .tl-wrap.tl-wrap--slides{
@@ -252,6 +265,18 @@ img,video{ display:block; max-width:100% }
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
+  will-change: scroll-position;
+}
+
+/* Pause marquee during fast scrolling */
+.tl-rail.is-scrolling + .tl-marquee .tl-marquee-track,
+.tl-rail.is-scrolling ~ .tl-marquee .tl-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Alternative approach - pause marquee when body has scrolling class */
+body.is-scrolling .tl-marquee .tl-marquee-track {
+  animation-play-state: paused;
 }
 .tl-rail::-webkit-scrollbar{ display:none }
 
