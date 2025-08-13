@@ -91,7 +91,21 @@ export default function Portfolio(){
     let startScroll = 0;
     let hasMoved = false;
     const onPointerDown=e=>{ 
-      if(e.target.closest("button") || e.target.closest(".slide-media")) return; 
+      // Don't start dragging if clicking on interactive elements
+      if(e.target.closest("button") || 
+         e.target.closest(".slide-media") || 
+         e.target.closest(".project-media") ||
+         e.target.closest(".project-overlay") ||
+         e.target.closest(".service-card") ||
+         e.target.closest(".testimonial-card") ||
+         e.target.closest(".pricing-card") ||
+         e.target.closest(".btn-primary") ||
+         e.target.closest(".btn-secondary") ||
+         e.target.closest(".currency-btn") ||
+         e.target.closest(".plan-collapsible") ||
+         e.target.closest("input") ||
+         e.target.closest("textarea") ||
+         e.target.closest("a")) return; 
       isDragging=true; 
       hasMoved=false;
       startX=e.clientX; 
@@ -342,7 +356,7 @@ export default function Portfolio(){
         <p className="hero-location">{siteData.brand.location}</p>
         <p className="hero-tagline">{siteData.brand.tagline}</p>
         <div className="hero-ctas">
-          <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{siteData.brand.ctaPrimary}</a>
+          <a href={`mailto:${siteData.brand.email}?subject=Schedule%20a%20Call%20-%20${encodeURIComponent(window.location.hostname)}&body=Hi%20Ardon,%0A%0AI'd%20like%20to%20schedule%20a%20call%20to%20discuss%20my%20project.%0A%0APreferred%20times:%0A-%20%0A-%20%0A%0AProject%20details:%0A%0A%0AThanks!`} className="btn-primary">{siteData.brand.ctaPrimary}</a>
           <button onClick={() => snapTo(3)} className="btn-secondary">{siteData.brand.ctaSecondary}</button>
         </div>
         <p className="hero-quick-cta">Need a quick one-page site? I can ship in days.</p>
@@ -412,7 +426,7 @@ export default function Portfolio(){
             <span key={i} className="use-case-badge">{badge}</span>
           ))}
         </div>
-        <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{siteData.offer.button}</a>
+        <a href={`mailto:${siteData.brand.email}?subject=Project%20Inquiry%20-%20${encodeURIComponent(window.location.hostname)}&body=Hi%20Ardon,%0A%0AI'm%20interested%20in%20your%20services.%20Let's%20schedule%20a%20call%20to%20discuss:%0A%0AProject%20type:%20%0ATimeline:%20%0ABudget%20range:%20%0A%0APreferred%20call%20times:%0A-%20%0A-%20%0A%0AAdditional%20details:%0A%0A%0AThanks!`} className="btn-primary">{siteData.offer.button}</a>
       </div>
     </>
   );
@@ -450,18 +464,30 @@ export default function Portfolio(){
       <div className="projects-grid">
         {CASES.map((project, i) => (
           <div key={project.id} className="project-card">
-            <div className="project-media" onClick={() => {
-              if (project.id === 'vme') {
-                window.location.hash = 'vme';
-              } else if (project.id === 'bizcore') {
-                window.location.hash = 'bizcore';
+            <div className="project-media" onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              // Navigate to project landing page if available, otherwise open lightbox
+              if (project.id === 'vme' || project.id === 'bizcore') {
+                window.location.hash = project.id;
               } else {
                 openLightbox(project.id, 0);
               }
             }}>
               <img src={project.media[0]} alt={`${project.title} preview`} loading="lazy" />
-              <div className="project-overlay">
-                <span>View Project</span>
+              <div className="project-overlay" onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                // Navigate to project landing page if available, otherwise open lightbox
+                if (project.id === 'vme' || project.id === 'bizcore') {
+                  window.location.hash = project.id;
+                } else {
+                  openLightbox(project.id, 0);
+                }
+              }}>
+                <span>
+                  {project.id === 'vme' || project.id === 'bizcore' ? 'Visit Landing Page' : 'View Project'}
+                </span>
               </div>
             </div>
             <div className="project-info">
@@ -595,14 +621,14 @@ export default function Portfolio(){
                   <p><strong>Revision policy:</strong> 1 round included (batched list). Extra rounds or major scope changes: <span data-price-php="2000" className="inline-price"></span> / round.</p>
 
                   <div className="mini-cta">
-                    <a href="#contact" className="button button-outline">Book the Starter Website</a>
+                    <button onClick={() => snapTo(7)} className="button button-outline">Book the Starter Website</button>
                     <p className="trust">Remote-first • Serving clients worldwide • UTC+8</p>
                   </div>
                 </div>
               </details>
             )}
             
-            <a href={`mailto:${siteData.brand.email}`} className="btn-primary">{plan.cta}</a>
+            <a href={`mailto:${siteData.brand.email}?subject=${encodeURIComponent(plan.name + ' Plan Inquiry')}&body=Hi%20Ardon,%0A%0AI'm%20interested%20in%20the%20${encodeURIComponent(plan.name)}%20plan.%20Let's%20schedule%20a%20call%20to%20discuss:%0A%0AProject%20details:%0A%0ATimeline:%20%0A%0APreferred%20call%20times:%0A-%20%0A-%20%0A%0AQuestions:%0A%0A%0AThanks!`} className="btn-primary">{plan.cta}</a>
           </div>
         ))}
       </div>
@@ -618,7 +644,7 @@ export default function Portfolio(){
       </div>
       <div className="billboard-text">
         <h2>{siteData.billboard.title}</h2>
-        <a href={`mailto:${siteData.brand.email}`} className="btn-primary large">{siteData.billboard.button}</a>
+        <a href={`mailto:${siteData.brand.email}?subject=Let's%20Get%20Started%20-%20Project%20Inquiry&body=Hi%20Ardon,%0A%0AI'm%20ready%20to%20get%20started%20on%20my%20project!%20Let's%20schedule%20a%20call%20to%20discuss:%0A%0AProject%20type:%20%0ATimeline:%20%0ABudget:%20%0A%0APreferred%20call%20times:%0A-%20%0A-%20%0A%0AProject%20details:%0A%0A%0AThanks!`} className="btn-primary large">{siteData.billboard.button}</a>
       </div>
     </div>
   );

@@ -142,8 +142,6 @@ html { scroll-behavior:smooth; }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-secondary);
 }
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 body{
   margin:0;
@@ -250,6 +248,10 @@ img,video{ display:block; max-width:100% }
   display:flex; gap:40px; align-items:center;
   scrollbar-width:none; -ms-overflow-style:none;
   padding:0 20px;
+  /* Enhanced touch scrolling */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
 }
 .tl-rail::-webkit-scrollbar{ display:none }
 
@@ -1399,6 +1401,7 @@ textarea{ min-height:120px; resize:vertical }
   height: 200px;
   overflow: hidden;
   cursor: pointer;
+  z-index: 1;
 }
 
 .project-media img {
@@ -1419,6 +1422,23 @@ textarea{ min-height:120px; resize:vertical }
   font-weight: 600;
   opacity: 0;
   transition: opacity 0.3s ease;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.project-overlay span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project-overlay span::before {
+  content: '→';
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .project-media:hover .project-overlay {
@@ -2167,3 +2187,132 @@ textarea{ min-height:120px; resize:vertical }
 .lb-nav{ position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: #111; font-size: 28px; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .lb-nav.prev{ left: -56px; } .lb-nav.next{ right: -56px; }
 @media (max-width: 900px){ .lb-nav.prev{ left: 8px } .lb-nav.next{ right: 8px } .lb-x{ top: 8px; right: 8px } }
+
+/* Enhanced Mobile & Orientation Support */
+@media (max-width: 480px) {
+  .tl-slide {
+    flex: 0 0 clamp(300px, 95vw, 400px);
+    gap: 16px;
+  }
+  
+  .hero-text h1 {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+  
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    min-height: 48px; /* Better touch target */
+    padding: 12px 20px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .currency-btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  
+  .plan-collapsible summary {
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+/* Portrait orientation adjustments */
+@media (orientation: portrait) and (max-width: 768px) {
+  .hero-visual {
+    order: -1;
+    margin-bottom: 24px;
+    margin-top: 0;
+  }
+  
+  .hero-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Landscape orientation adjustments for phones */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-content {
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    align-items: center;
+  }
+  
+  .hero-visual {
+    margin-top: 0;
+  }
+  
+  .hero-image {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .hero-ctas {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: auto;
+    min-width: 140px;
+  }
+}
+
+/* Tablet landscape improvements */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Touch and interaction improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary, .btn-secondary, .currency-btn {
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+  
+  .plan-collapsible summary {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .currency-btn:hover {
+    transform: none;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hero-image img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
