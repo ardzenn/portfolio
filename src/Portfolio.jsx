@@ -36,12 +36,12 @@ const CASES = [
     media: ["/screens/n8n.png"] },
   { id: "shopify", title: "E-commerce Solutions", brand: "Shopify/WooCommerce",
     tags: ["Shopify","WooCommerce","PHP","JavaScript","CSS","Payment APIs"],
-    blurb: "Custom e-commerce solutions including Shopify theme development, WooCommerce customization, payment gateway integration, and shopping cart optimization.",
-    media: ["/screens/bizcore-1.png"] },
+    blurb: "Custom e-commerce solutions including Shopify theme development, WooCommerce customization, payment gateway integration, and shopping cart optimization. Order management, inventory tracking, and customer management systems.",
+    media: ["/screens/ordermanagement.png"] },
   { id: "wordpress", title: "WordPress Development", brand: "CMS Solutions",
     tags: ["WordPress","PHP","MySQL","JavaScript","CSS","Plugin Development"],
-    blurb: "Custom WordPress themes, plugin development, site optimization, and CMS solutions for businesses and content creators.",
-    media: ["/screens/bizcore-2.png"] },
+    blurb: "Custom WordPress themes, plugin development, site optimization, and CMS solutions for businesses and content creators. Content management, user administration, and database optimization.",
+    media: ["/screens/inventorymanagement.png"] },
 ];
 
 export default function Portfolio(){
@@ -96,9 +96,14 @@ export default function Portfolio(){
     const el = railRef.current; if(!el) return;
     let isDragging = false;
     let startX = 0;
-    let startScroll = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
     let hasMoved = false;
     let scrollTimeout = null;
+    
+    // Check if we're on mobile (vertical scroll)
+    const isMobile = window.innerWidth <= 768;
     
     const onPointerDown=e=>{ 
       // Don't start dragging if clicking on interactive elements
@@ -116,18 +121,30 @@ export default function Portfolio(){
          e.target.closest("input") ||
          e.target.closest("textarea") ||
          e.target.closest("a")) return; 
+      
       isDragging=true; 
       hasMoved=false;
       startX=e.clientX; 
-      startScroll=el.scrollLeft; 
+      startY=e.clientY;
+      startScrollX=el.scrollLeft; 
+      startScrollY=el.scrollTop;
       el.style.cursor="grabbing"; 
       el.setPointerCapture(e.pointerId); 
     };
     const onPointerMove=e=>{ 
       if(!isDragging) return; 
-      const dx = e.clientX - startX;
-      if(Math.abs(dx) > 5) hasMoved = true;
-      el.scrollLeft = startScroll - dx;
+      
+      if (isMobile) {
+        // Vertical scrolling on mobile
+        const dy = e.clientY - startY;
+        if(Math.abs(dy) > 5) hasMoved = true;
+        el.scrollTop = startScrollY - dy;
+      } else {
+        // Horizontal scrolling on desktop
+        const dx = e.clientX - startX;
+        if(Math.abs(dx) > 5) hasMoved = true;
+        el.scrollLeft = startScrollX - dx;
+      }
     };
     const onPointerUp=()=>{ 
       isDragging=false; 
@@ -251,8 +268,20 @@ export default function Portfolio(){
   const snapTo = useCallback((i) => {
     const rail = railRef.current; if(!rail) return;
     const slides = [...rail.querySelectorAll(".tl-slide")]; if(!slides[i]) return;
-    const target = slides[i].offsetLeft + slides[i].clientWidth / 2 - rail.clientWidth / 2;
-    rail.scrollTo({ left: target, behavior: "smooth" });
+    
+    // Check if we're on mobile (vertical scroll)
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+      // Vertical scrolling on mobile
+      const target = slides[i].offsetTop - 20; // 20px offset for padding
+      rail.scrollTo({ top: target, behavior: "smooth" });
+    } else {
+      // Horizontal scrolling on desktop
+      const target = slides[i].offsetLeft + slides[i].clientWidth / 2 - rail.clientWidth / 2;
+      rail.scrollTo({ left: target, behavior: "smooth" });
+    }
+    
     setActiveIndex(i);
   }, []);
 
