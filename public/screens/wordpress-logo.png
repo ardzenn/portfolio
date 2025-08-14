@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BizCore Icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="white"/>
+  <path d="M60 16l34 20v48L60 104 26 84V36l34-20z" fill="url(#g)"/>
+  <circle cx="60" cy="60" r="18" fill="white"/>
+  <circle cx="60" cy="60" r="10" fill="url(#g)"/>
+</svg>

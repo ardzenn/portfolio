@@ -30,6 +30,14 @@ const CASES = [
     tags: ["React","TypeScript","Express","PostgreSQL","Drizzle ORM","Tailwind CSS"],
     blurb: "Modern POS system and business dashboard with real-time analytics, product management, and multi-business support. Built with React, TypeScript, and PostgreSQL.",
     media: ["/screens/bizcore-1.png","/screens/bizcore-2.png"] },
+  { id: "avgmarket", title: "AVGmarket", brand: "Community Marketplace",
+    tags: ["React","Node.js","Express","Prisma","PostgreSQL","Socket.IO","JWT"],
+    blurb: "Full-stack marketplace platform with user authentication, real-time chat, listing management, and secure transactions. Features include user verification, favorites system, admin panel, and responsive design.",
+    media: ["/screens/avg-market.png","/screens/avg-market-2.png","/screens/avg-market-mobile.png"] },
+  { id: "avgrestaurant", title: "AVG Restaurant", brand: "Fine Dining",
+    tags: ["React","Tailwind CSS","Framer Motion","Radix UI","React Router"],
+    blurb: "Modern restaurant website with elegant design, online reservations, menu showcase, and contact forms. Features smooth animations, responsive layout, and SEO optimization for authentic Filipino dining experience.",
+    media: ["/screens/avg-restaurant.png","/screens/avg-restaurant-mobile.png","/screens/avg-restaurant-mobile-2.png"] },
   { id: "ai", title: "AI Automations", brand: "Ops/Marketing",
     tags: ["n8n","Node.js","Google Sheets API"],
     blurb: "Automated multi-platform social media analytics—pulls Facebook, Twitter, and LinkedIn data weekly, formats it, and delivers a unified report via Google Sheets and email.",
@@ -37,11 +45,11 @@ const CASES = [
   { id: "shopify", title: "E-commerce Solutions", brand: "Shopify/WooCommerce",
     tags: ["Shopify","WooCommerce","PHP","JavaScript","CSS","Payment APIs"],
     blurb: "Custom e-commerce solutions including Shopify theme development, WooCommerce customization, payment gateway integration, and shopping cart optimization. Order management, inventory tracking, and customer management systems.",
-    media: ["/screens/ordermanagement.png"] },
+    media: ["/screens/Shopify_logo_2018.svg.png"] },
   { id: "wordpress", title: "WordPress Development", brand: "CMS Solutions",
     tags: ["WordPress","PHP","MySQL","JavaScript","CSS","Plugin Development"],
     blurb: "Custom WordPress themes, plugin development, site optimization, and CMS solutions for businesses and content creators. Content management, user administration, and database optimization.",
-    media: ["/screens/inventorymanagement.png"] },
+    media: ["/screens/WordPress-logotype-alternative.png"] },
 ];
 
 export default function Portfolio(){
@@ -561,7 +569,7 @@ export default function Portfolio(){
                 e.preventDefault();
                 e.stopPropagation();
                 // Navigate to project landing page if available, otherwise open lightbox
-                if (project.id === 'vme' || project.id === 'bizcore') {
+                if (project.id === 'vme' || project.id === 'bizcore' || project.id === 'avgmarket' || project.id === 'avgrestaurant') {
                   window.location.hash = project.id;
                 } else {
                   openLightbox(project.id, 0);
@@ -572,14 +580,14 @@ export default function Portfolio(){
                   e.preventDefault();
                   e.stopPropagation();
                   // Navigate to project landing page if available, otherwise open lightbox
-                  if (project.id === 'vme' || project.id === 'bizcore') {
+                  if (project.id === 'vme' || project.id === 'bizcore' || project.id === 'avgmarket' || project.id === 'avgrestaurant') {
                     window.location.hash = project.id;
                   } else {
                     openLightbox(project.id, 0);
                   }
                 }}>
                   <span>
-                    {project.id === 'vme' || project.id === 'bizcore' ? 'Visit Landing Page' : 'View Project Details'}
+                    {project.id === 'vme' || project.id === 'bizcore' || project.id === 'avgmarket' || project.id === 'avgrestaurant' ? 'Visit Landing Page' : 'View Project Details'}
                   </span>
                 </div>
               </div>
