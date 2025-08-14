@@ -34,6 +34,14 @@ const CASES = [
     tags: ["n8n","Node.js","Google Sheets API"],
     blurb: "Automated multi-platform social media analytics—pulls Facebook, Twitter, and LinkedIn data weekly, formats it, and delivers a unified report via Google Sheets and email.",
     media: ["/screens/n8n.png"] },
+  { id: "shopify", title: "E-commerce Solutions", brand: "Shopify/WooCommerce",
+    tags: ["Shopify","WooCommerce","PHP","JavaScript","CSS","Payment APIs"],
+    blurb: "Custom e-commerce solutions including Shopify theme development, WooCommerce customization, payment gateway integration, and shopping cart optimization.",
+    media: ["/screens/bizcore-1.png"] },
+  { id: "wordpress", title: "WordPress Development", brand: "CMS Solutions",
+    tags: ["WordPress","PHP","MySQL","JavaScript","CSS","Plugin Development"],
+    blurb: "Custom WordPress themes, plugin development, site optimization, and CMS solutions for businesses and content creators.",
+    media: ["/screens/bizcore-2.png"] },
 ];
 
 export default function Portfolio(){
@@ -137,11 +145,19 @@ export default function Portfolio(){
       el.classList.add('is-scrolling');
       document.body.classList.add('is-scrolling');
       
+      // Ensure all slides are visible during scroll
+      const slides = el.querySelectorAll('.tl-slide');
+      slides.forEach(slide => {
+        if (!slide.classList.contains('has-entered')) {
+          slide.classList.add('has-entered');
+        }
+      });
+      
       // Remove the class after scrolling stops
       scrollTimeout = setTimeout(() => {
         el.classList.remove('is-scrolling');
         document.body.classList.remove('is-scrolling');
-      }, 150);
+      }, 200); // Increased timeout for better stability
     };
     
     el.addEventListener("pointerdown", onPointerDown);
@@ -164,9 +180,30 @@ export default function Portfolio(){
   useEffect(()=>{
     const root=railRef.current; if(!root) return;
     const slides=[...root.querySelectorAll(".tl-slide")];
+    
+    // Immediately show all slides to prevent disappearing
     slides.forEach(s=>s.classList.add("has-entered"));
-    const io=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("has-entered"); }), {root, threshold:0.35});
-    slides.forEach(s=>io.observe(s)); return ()=>io.disconnect();
+    
+    // Force all slides to be visible after a short delay
+    setTimeout(() => {
+      slides.forEach(s=>s.classList.add("has-entered"));
+    }, 100);
+    
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ 
+        if(e.isIntersecting) {
+          e.target.classList.add("has-entered");
+        }
+        // Don't remove the class when not intersecting to prevent disappearing
+      });
+    }, {
+      root, 
+      threshold: 0.05, // Very low threshold for better detection
+      rootMargin: '100px' // Larger margin to prevent edge cases
+    });
+    
+    slides.forEach(s=>io.observe(s)); 
+    return ()=>io.disconnect();
   },[]);
 
   // Cursor parallax
@@ -386,7 +423,7 @@ export default function Portfolio(){
           <a href={`mailto:${siteData.brand.email}?subject=Schedule%20a%20Call%20-%20${encodeURIComponent(window.location.hostname)}&body=Hi%20Ardon,%0A%0AI'd%20like%20to%20schedule%20a%20call%20to%20discuss%20my%20project.%0A%0APreferred%20times:%0A-%20%0A-%20%0A%0AProject%20details:%0A%0A%0AThanks!`} className="btn-primary">{siteData.brand.ctaPrimary}</a>
           <button onClick={() => snapTo(3)} className="btn-secondary">{siteData.brand.ctaSecondary}</button>
         </div>
-        <p className="hero-quick-cta">Need a quick one-page site? I can ship in days.</p>
+        <p className="hero-quick-cta">Custom websites, e-commerce, SaaS platforms, and more.</p>
       </div>
       <div className="hero-visual">
         <div className="hero-image">
@@ -491,18 +528,7 @@ export default function Portfolio(){
       <div className="projects-grid">
         {CASES.map((project, i) => (
           <div key={project.id} className="project-card">
-            <div className="project-media" onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              // Navigate to project landing page if available, otherwise open lightbox
-              if (project.id === 'vme' || project.id === 'bizcore') {
-                window.location.hash = project.id;
-              } else {
-                openLightbox(project.id, 0);
-              }
-            }}>
-              <img src={project.media[0]} alt={`${project.title} preview`} loading="lazy" />
-              <div className="project-overlay" onClick={(e) => {
+                          <div className="project-media" onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 // Navigate to project landing page if available, otherwise open lightbox
@@ -512,11 +538,22 @@ export default function Portfolio(){
                   openLightbox(project.id, 0);
                 }
               }}>
-                <span>
-                  {project.id === 'vme' || project.id === 'bizcore' ? 'Visit Landing Page' : 'View Project'}
-                </span>
+                <img src={project.media[0]} alt={`${project.title} preview`} loading="lazy" />
+                <div className="project-overlay" onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  // Navigate to project landing page if available, otherwise open lightbox
+                  if (project.id === 'vme' || project.id === 'bizcore') {
+                    window.location.hash = project.id;
+                  } else {
+                    openLightbox(project.id, 0);
+                  }
+                }}>
+                  <span>
+                    {project.id === 'vme' || project.id === 'bizcore' ? 'Visit Landing Page' : 'View Project Details'}
+                  </span>
+                </div>
               </div>
-            </div>
             <div className="project-info">
               <h3>{project.title}</h3>
               <p>{project.blurb}</p>

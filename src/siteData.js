@@ -1,7 +1,7 @@
 const siteData = {
   brand: {
     name: "Ardon Garcia",
-    role: "Web Developer & IT Solutions",
+    role: "Full-Stack Developer & SaaS Specialist",
     email: "ardongadgarcia@gmail.com",
     phone: "+63 991 4866 906",
     location: "Philippines",
@@ -13,33 +13,33 @@ const siteData = {
 
   offer: {
     overline: "WHAT I OFFER",
-    title: "CUSTOM & ONE-OFF WEBSITES FOR ANY NEED",
+    title: "CUSTOM WEBSITES, ECOMMERCE & SAAS SOLUTIONS",
     blurb:
-      "From full business sites to one-time projects—I build mobile-first, fast, and SEO-ready websites. Whether you need a personal portfolio, a wedding RSVP page, an event landing page, or a complete company website, I deliver clean, secure, and easy-to-maintain results.",
+      "From custom websites to full SaaS platforms—I build mobile-first, scalable solutions. Whether you need a Shopify store, WordPress site, Webflow design, or a complete SaaS application, I deliver clean, secure, and high-performing results.",
     bullets: [
-      { title: "Portfolio & Personal Sites", text: "Showcase your work beautifully." },
-      { title: "Event & RSVP Websites", text: "Elegant pages for weddings, launches, reunions." },
-      { title: "Business Websites", text: "Full builds with optional ongoing care plans." },
-      { title: "Fast & Secure", text: "Static-first approach, minimal attack surface." },
-      { title: "Custom Design", text: "No templates; every detail tailored to you." },
-      { title: "SEO-Smart", text: "Semantic HTML, schema, and Core Web Vitals focus." }
+      { title: "Custom Websites", text: "Portfolio sites, business websites, landing pages." },
+      { title: "E-commerce Solutions", text: "Shopify stores, WooCommerce, custom shopping carts." },
+      { title: "SaaS Applications", text: "Full-stack web applications and business platforms." },
+      { title: "CMS Development", text: "WordPress themes, Webflow designs, custom CMS." },
+      { title: "Fast & Scalable", text: "Modern tech stack, optimized performance, cloud-ready." },
+      { title: "SEO & Marketing", text: "Technical SEO, PPC setup, conversion optimization." }
     ],
     button: "Schedule a Call",
     photo: "images/ardon.jpg",
-    badges: ["Portfolio Sites", "Wedding / RSVP", "Event Landing Pages"]
+    badges: ["Custom Websites", "E-commerce", "SaaS Platforms", "CMS Development"]
   },
 
   services: {
     overline: "WHAT I DO",
-    title: "NEVER WORRY ABOUT YOUR WEBSITE AGAIN",
-    intro: "Mobile-first builds, handcrafted code, and ongoing support to keep your site fast, findable, and fresh.",
+    title: "COMPLETE WEB SOLUTIONS FOR MODERN BUSINESSES",
+    intro: "From custom development to platform-specific solutions, I deliver scalable, high-performance web applications and websites.",
     items: [
-      { title: "Mobile-First Design", text: "Design small-first; scale up beautifully.", link: "#contact" },
-      { title: "Fully Responsive", text: "Looks perfect on phones, tablets, desktops.", link: "#contact" },
-      { title: "Optimized Page Speed", text: "Sub-second loads with smart budgets.", link: "#contact" },
-      { title: "SEO Services", text: "On-page, technical SEO, and schema.", link: "#contact" },
-      { title: "Google PPC Ads Setup", text: "Efficient campaigns with clean tracking.", link: "#contact" },
-      { title: "One-Off Microsites (Portfolio/RSVP/Event)", text: "Fast delivery for single-purpose sites.", link: "#contact" }
+      { title: "Custom Web Development", text: "React, Node.js, full-stack applications.", link: "#contact" },
+      { title: "Shopify Development", text: "Custom themes, apps, and store optimization.", link: "#contact" },
+      { title: "WordPress Development", text: "Custom themes, plugins, and site optimization.", link: "#contact" },
+      { title: "Webflow Design", text: "Custom designs and CMS development.", link: "#contact" },
+      { title: "SaaS Platform Development", text: "Scalable web applications and business tools.", link: "#contact" },
+      { title: "E-commerce Solutions", text: "WooCommerce, custom shopping carts, payment integration.", link: "#contact" }
     ]
   },
 
@@ -121,18 +121,18 @@ const siteData = {
         cta: "Get Started"
       },
       {
-        name: "eCommerce",
+        name: "eCommerce & SaaS",
         features: [
-          { label: "Custom Shopify/Headless Store", ok: true },
-          { label: "App integrations & shipping", ok: true },
-          { label: "Tutorial walkthrough", ok: true },
-          { label: "CMS editable", ok: true },
-          { label: "Unlimited Edits add-on: ₱3,000/mo", ok: "add" },
-          { label: "24/7 Support add-on: ₱2,500/mo", ok: "add" }
+          { label: "Custom Shopify/WooCommerce Store", ok: true },
+          { label: "SaaS Platform Development", ok: true },
+          { label: "Payment integration & security", ok: true },
+          { label: "User authentication & roles", ok: true },
+          { label: "API development & integration", ok: true },
+          { label: "Ongoing maintenance add-on: ₱5,000/mo", ok: "add" }
         ],
-        price: "120000",
+        price: "150000",
         priceType: "starts",
-        subtext: "Complex catalogs quoted separately",
+        subtext: "Complex platforms quoted separately",
         cta: "Get Started"
       }
     ]
