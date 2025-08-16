@@ -64,76 +64,126 @@ const siteData = {
     ]
   },
 
-  pricing: {
-    overline: "OUR PRICING",
-    title: "PRICING PACKAGES FOR EVERY BUDGET",
-    note: "Transparent rates for small businesses worldwide. Prices exclude ad spend and domain fees.",
-    currency: ["PHP", "USD"],
-    exchangeRatePHPperUSD: 56,
+  plans: {
+    overline: "PLANS & FEATURES",
+    title: "Plans for Every Stage — Flexible, No Surprises",
+    subtitle: "We tailor scope to your goals and budget. Pay only for what you need.",
+    note: "No fixed prices — tailor-fit quotes",
     plans: [
       {
         name: "Starter Website",
+        bestFor: "Best for portfolios, RSVPs, events",
         features: [
-          { label: "Design & Development (up to 3 pages)", ok: true },
-          { label: "Mobile-first, responsive design", ok: true },
-          { label: "Basic SEO setup", ok: true },
-          { label: "Contact form", ok: true },
-          { label: "One round of revisions", ok: true },
-          { label: "Extra pages ₱4,000 each", ok: "add" },
-          { label: "No ongoing support", ok: false },
-          { label: "No lifetime updates", ok: false }
+          "Up to 3 pages",
+          "Mobile-first design",
+          "Basic SEO setup",
+          "Contact form",
+          "Launch checklist",
+          "1 round of revisions",
+          "14-day bug-fix warranty"
         ],
-        price: "25000",
-        priceType: "one-time",
-        subtext: "1500",
-        cta: "Get Started"
+        timeline: "~1–2 weeks",
+        cta: "Request a Free Quote",
+        ctaSecondary: "Get a Same-Day Estimate"
       },
       {
-        name: "Lump Sum",
+        name: "Business Website",
+        bestFor: "Best for growing brands",
         features: [
-          { label: "Design & Development (up to 5 pages)", ok: true },
-          { label: "Hosting guidance", ok: true },
-          { label: "Each page after 5: ₱5,000", ok: true },
-          { label: "Unlimited Edits add-on: ₱3,000/mo", ok: "add" },
-          { label: "Add a Blog: ₱12,000", ok: "add" },
-          { label: "24/7 Support", ok: false },
-          { label: "Lifetime Updates", ok: false }
+          "Up to 5–8 pages",
+          "Conversion-focused sections",
+          "On-page SEO optimization",
+          "Analytics setup",
+          "CMS setup",
+          "Performance optimization",
+          "Unlimited revisions"
         ],
-        price: "60000",
-        priceType: "one-time",
-        subtext: "1500",
-        cta: "Get Started"
+        timeline: "~2–4 weeks",
+        cta: "Request a Free Quote",
+        ctaSecondary: "Get a Same-Day Estimate"
       },
       {
         name: "Monthly Care",
-        featured: true,
+        bestFor: "Ongoing updates & support",
         features: [
-          { label: "Custom Design & Build", ok: true },
-          { label: "Includes hosting setup", ok: true },
-          { label: "Up to 5 pages (₱2,000/page after 5)", ok: true },
-          { label: "Unlimited Edits", ok: true },
-          { label: "24/7 Support", ok: true },
-          { label: "Lifetime Best-Practice Updates", ok: true }
+          "Content edits",
+          "Uptime monitoring",
+          "Backup & security",
+          "Performance tuning",
+          "Minor feature tweaks",
+          "Priority support",
+          "Monthly reports"
         ],
-        price: "5500",
-        priceType: "month",
-        subtext: "₱0 down • 12-month minimum",
-        cta: "Get Started"
+        timeline: "Month-to-month, cancel anytime",
+        cta: "Start Care Plan Inquiry",
+        ctaSecondary: "Learn More"
       },
       {
         name: "eCommerce & SaaS",
+        bestFor: "Custom stores & platforms",
         features: [
-          { label: "Custom Shopify/WooCommerce Store", ok: true },
-          { label: "SaaS Platform Development", ok: true },
-          { label: "Payment integration & security", ok: true },
-          { label: "User authentication & roles", ok: true },
-          { label: "API development & integration", ok: true },
-          { label: "Ongoing maintenance add-on: ₱5,000/mo", ok: "add" }
+          "Shopify/WooCommerce or custom",
+          "Payment integration",
+          "Catalog setup",
+          "Performance & security",
+          "Admin training",
+          "Custom features",
+          "Ongoing support"
         ],
-        price: "150000",
-        priceType: "starts",
-        subtext: "Complex platforms quoted separately",
-        cta: "Get Started"
+        timeline: "Scoped after discovery",
+        cta: "Book a Free Discovery Call",
+        ctaSecondary: "View Portfolio"
+      }
+    ],
+    reassurance: [
+      "Flexible scope & timeline",
+      "Startup-friendly",
+      "Transparent process",
+      "No lock-in hosting",
+      "Human support"
+    ],
+    process: [
+      {
+        step: "Discover",
+        description: "We understand your goals, timeline, and budget to create the perfect plan."
+      },
+      {
+        step: "Design",
+        description: "Wireframes and visual direction that align with your brand and objectives."
+      },
+      {
+        step: "Build",
+        description: "Clean, fast code with mobile-first design and performance optimization."
+      },
+      {
+        step: "Launch & Care",
+        description: "Smooth launch with ongoing support and maintenance options."
+      }
+    ],
+    faqs: [
+      {
+        question: "How much will this cost?",
+        answer: "It depends on scope. We'll propose options that match your budget. You only pay for what you need."
+      },
+      {
+        question: "What's the typical timeline?",
+        answer: "Starter websites take 1-2 weeks, business sites 2-4 weeks. Complex projects are scoped individually."
+      },
+      {
+        question: "Do I need to provide content?",
+        answer: "Yes, we'll need your content (text, images, branding) to build your site. We can help with copywriting for an additional fee."
+      },
+      {
+        question: "What about hosting and domains?",
+        answer: "We can recommend and set up hosting, or you can use your own. Domain registration is separate and typically ₱500-800/year."
+      },
+      {
+        question: "How many revisions are included?",
+        answer: "Starter plans include 1 round of revisions. Business plans include unlimited revisions during the build phase."
+      },
+      {
+        question: "Who owns the website after launch?",
+        answer: "You own 100% of your website, code, and content. We provide full access and documentation."
       }
     ]
   },

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import siteData from "./siteData.js";
+import Plans from "./Plans.jsx";
 
 const PROFILE = {
   email: "ardongadgarcia@gmail.com",
@@ -16,7 +17,7 @@ const SECTIONS = [
   { id: "services", title: "Services", type: "services" },
   { id: "projects", title: "Projects", type: "projects" },
   { id: "testimonials", title: "Testimonials", type: "testimonials" },
-  { id: "pricing", title: "Pricing", type: "pricing" },
+  { id: "plans", title: "Plans & Features", type: "plans" },
   { id: "billboard", title: "Get Started", type: "billboard" },
   { id: "contact", title: "Contact", type: "contact" }
 ];
@@ -121,11 +122,8 @@ export default function Portfolio(){
          e.target.closest(".project-overlay") ||
          e.target.closest(".service-card") ||
          e.target.closest(".testimonial-card") ||
-         e.target.closest(".pricing-card") ||
          e.target.closest(".btn-primary") ||
          e.target.closest(".btn-secondary") ||
-         e.target.closest(".currency-btn") ||
-         e.target.closest(".plan-collapsible") ||
          e.target.closest("input") ||
          e.target.closest("textarea") ||
          e.target.closest("a")) return; 
@@ -332,80 +330,7 @@ export default function Portfolio(){
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [snapTo]);
 
-  // Currency conversion functionality
-  useEffect(() => {
-    const EX_RATE = siteData.pricing?.exchangeRatePHPperUSD || 56;
-    let currentCurrency = ((navigator.language || '').toLowerCase().includes('en-us')) ? 'USD' : 'PHP';
 
-    const fmtPHP = n => `₱${Number(n).toLocaleString('en-PH')}`;
-    const fmtUSD = n => `$${Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-
-    function convert(phpAmount) {
-      return currentCurrency === 'PHP' ? fmtPHP(phpAmount) : fmtUSD(Math.round(phpAmount / EX_RATE));
-    }
-
-    function renderPrices() {
-      document.querySelectorAll('[data-price-php]').forEach(el => {
-        const php = Number(el.getAttribute('data-price-php') || '0');
-        if (el.tagName === 'SPAN') {
-          el.textContent = convert(php);
-        } else {
-          const priceText = convert(php);
-          if (el.textContent.includes('Starts at')) {
-            el.innerHTML = `Starts at ${priceText}`;
-          } else if (el.textContent.includes('/ month')) {
-            el.innerHTML = `${priceText} / month`;
-          } else if (el.textContent.includes('one-time')) {
-            el.innerHTML = `${priceText} one-time`;
-          } else {
-            el.textContent = priceText;
-          }
-        }
-      });
-
-      document.querySelectorAll('[data-note-php]').forEach(el => {
-        const php = Number(el.getAttribute('data-note-php') || '0');
-        el.textContent = currentCurrency === 'PHP'
-          ? `+ typical hosting ~${fmtPHP(php)}/mo`
-          : `+ typical hosting ~${fmtUSD(Math.round(php / EX_RATE))}/mo`;
-      });
-
-      document.querySelectorAll('.currency-btn').forEach(b => 
-        b.classList.toggle('active', b.dataset.currency === currentCurrency)
-      );
-
-      // Also convert inline prices inside collapsibles
-      document.querySelectorAll('.inline-price[data-price-php]').forEach(el => {
-        const php = Number(el.getAttribute('data-price-php') || '0');
-        el.textContent = currentCurrency === 'PHP' 
-          ? `₱${php.toLocaleString('en-PH')}` 
-          : `$${Math.round(php / EX_RATE).toLocaleString('en-US')}`;
-      });
-    }
-
-    function setupCurrencyToggle() {
-      const currencyBtns = document.querySelectorAll('.currency-btn');
-      currencyBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentCurrency = btn.dataset.currency;
-          renderPrices();
-        });
-      });
-    }
-
-    // Initial setup
-    setTimeout(() => {
-      setupCurrencyToggle();
-      renderPrices();
-    }, 100);
-
-    return () => {
-      // Cleanup event listeners
-      document.querySelectorAll('.currency-btn').forEach(btn => {
-        btn.removeEventListener('click', () => {});
-      });
-    };
-  }, [activeIndex]); // Re-run when pricing section becomes active
 
   const openAboutModal = useCallback(() => {
     setAboutModal(true);
@@ -438,8 +363,8 @@ export default function Portfolio(){
         return renderProjectsSection();
       case "testimonials":
         return renderTestimonialsSection();
-      case "pricing":
-        return renderPricingSection();
+      case "plans":
+        return <Plans onContactClick={() => snapTo(7)} />;
       case "billboard":
         return renderBillboardSection();
       case "contact":
@@ -626,115 +551,7 @@ export default function Portfolio(){
     </div>
   );
 
-  const renderPricingSection = () => (
-    <div className="pricing-content">
-      <div className="pricing-header">
-        <div className="section-overline">{siteData.pricing.overline}</div>
-        <h2 className="section-title">{siteData.pricing.title}</h2>
-        <div className="currency-switch">
-          <button data-currency="PHP" className="currency-btn active">PHP ₱</button>
-          <button data-currency="USD" className="currency-btn">USD $</button>
-        </div>
-        <div className="trust-strip">14-day bug-fix warranty • Sub-second performance targets</div>
-        <p className="pricing-note">{siteData.pricing.note}</p>
-        <p className="pricing-helper">Not sure which plan to choose? Start with the Starter Website—upgrade anytime.</p>
-      </div>
-      <div className="pricing-grid">
-        {siteData.pricing.plans.map((plan, i) => (
-          <div key={i} className={`pricing-card ${plan.featured ? 'featured' : ''}`}>
-            {plan.featured && <div className="featured-badge">Most Popular</div>}
-            <h3>{plan.name}</h3>
-            <p className="plan-best-for">
-              Best for: {
-                plan.name === 'Starter Website' ? 'Portfolios, Wedding/RSVP, Events' :
-                plan.name === 'Lump Sum' ? 'Small Business Sites' :
-                plan.name === 'Monthly Care' ? 'Ongoing Updates & Support' :
-                plan.name === 'eCommerce' ? 'Online Stores' : ''
-              }
-            </p>
-            <div className="pricing-price">
-              {plan.priceType === 'starts' ? `Starts at ` : ''}
-              <span data-price-php={plan.price}></span>
-              {plan.priceType === 'month' ? ' / month' : plan.priceType === 'one-time' ? ' one-time' : ''}
-            </div>
-            <p className="pricing-subtext" 
-               {...((plan.name === 'Lump Sum' || plan.name === 'Starter Website') ? { 'data-note-php': plan.subtext } : {})}>
-              {(plan.name === 'Lump Sum' || plan.name === 'Starter Website') ? '+ typical hosting ~₱1,500/mo' : plan.subtext}
-            </p>
-            <ul className="pricing-features">
-              {plan.features.map((feature, j) => (
-                <li key={j} className={feature.ok === false ? 'disabled' : feature.ok === 'add' ? 'addon' : 'included'}>
-                  <span className="feature-icon">
-                    {feature.ok === false ? '×' : feature.ok === 'add' ? '+' : '✓'}
-                  </span>
-                  {feature.label}
-                </li>
-              ))}
-            </ul>
-            
-            {plan.name === 'Starter Website' && (
-              <details className="plan-collapsible" data-plan="starter" aria-label="Starter Website details">
-                <summary>
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15l-7-7h14z"/></svg>
-                  Scope & Timeline
-                </summary>
-                <div className="collapsible-body">
-                  <h4>What's included</h4>
-                  <ul>
-                    <li>Up to <strong>3 pages</strong> (e.g., Home, About, Contact)</li>
-                    <li><strong>Custom responsive design</strong> (no templates)</li>
-                    <li><strong>Basic SEO</strong>: titles/meta, OG tags, sitemap, robots.txt</li>
-                    <li><strong>Fast & secure</strong> static build (HTML/CSS/JS), WebP + lazy-load</li>
-                    <li><strong>Contact form</strong> (AJAX + mailto fallback)</li>
-                    <li><strong>1 round of revisions</strong> (send one consolidated list)</li>
-                    <li><strong>Analytics-ready</strong> (GA4 hook—client provides ID)</li>
-                    <li><strong>14-day bug-fix warranty</strong> after launch</li>
-                  </ul>
 
-                  <p className="muted"><em>Not included:</em> domain, hosting, copywriting, logo/brand, advanced SEO, CMS/blog, complex animations/integrations.</p>
-
-                  <h4>Timeline (7–10 working days)</h4>
-                  <ol>
-                    <li><strong>Day 0:</strong> Kickoff + content handoff</li>
-                    <li><strong>Day 1–2:</strong> Wireframe & visual direction</li>
-                    <li><strong>Day 3–6:</strong> Build + performance pass</li>
-                    <li><strong>Day 7:</strong> Review (1 batched feedback list)</li>
-                    <li><strong>Day 8–9:</strong> Revisions</li>
-                    <li><strong>Day 10:</strong> Launch & handoff</li>
-                  </ol>
-                  <p className="muted">Timeline assumes content is ready on Day 0.</p>
-
-                  <h4>Add-ons</h4>
-                  <ul>
-                    <li>Extra page: <span data-price-php="4000" className="inline-price"></span> / page</li>
-                    <li>Blog/CMS setup: <span data-price-php="15000" className="inline-price"></span></li>
-                    <li>Copywriting: <span data-price-php="1500" className="inline-price"></span> / page</li>
-                    <li>Logo/brand refresh (starter): <span data-price-php="5000" className="inline-price"></span></li>
-                    <li>Basic SEO boost: <span data-price-php="8000" className="inline-price"></span></li>
-                    <li>Analytics + cookie banner: <span data-price-php="3000" className="inline-price"></span></li>
-                    <li>Hosting/domain setup (excl. fees): <span data-price-php="2000" className="inline-price"></span></li>
-                    <li>Rush (≤5 business days): +30%</li>
-                    <li>Ongoing Care Plan: <span data-price-php="5500" className="inline-price"></span> / month</li>
-                  </ul>
-
-                  <h4>Payment & revisions</h4>
-                  <p><strong>Payment:</strong> 50% deposit to start, 50% before launch.</p>
-                  <p><strong>Revision policy:</strong> 1 round included (batched list). Extra rounds or major scope changes: <span data-price-php="2000" className="inline-price"></span> / round.</p>
-
-                  <div className="mini-cta">
-                    <button onClick={() => snapTo(7)} className="button button-outline">Book the Starter Website</button>
-                    <p className="trust">Remote-first • Serving clients worldwide • UTC+8</p>
-                  </div>
-                </div>
-              </details>
-            )}
-            
-            <a href={`mailto:${siteData.brand.email}?subject=${encodeURIComponent(plan.name + ' Plan Inquiry')}&body=Hi%20Ardon,%0A%0AI'm%20interested%20in%20the%20${encodeURIComponent(plan.name)}%20plan.%20Let's%20schedule%20a%20call%20to%20discuss:%0A%0AProject%20details:%0A%0ATimeline:%20%0A%0APreferred%20call%20times:%0A-%20%0A-%20%0A%0AQuestions:%0A%0A%0AThanks!`} className="btn-primary">{plan.cta}</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 
   const renderBillboardSection = () => (
     <div className="billboard-content">
@@ -862,7 +679,7 @@ export default function Portfolio(){
         <button className="chip" onClick={() => snapTo(1)}>What I Offer</button>
         <button className="chip" onClick={() => snapTo(2)}>Services</button>
         <button className="chip" onClick={() => snapTo(3)}>Projects</button>
-        <button className="chip" onClick={() => snapTo(5)}>Pricing</button>
+        <button className="chip" onClick={() => snapTo(5)}>Plans & Features</button>
         <button className="chip" onClick={() => snapTo(7)}>Contact</button>
         <button className="chip" onClick={openAboutModal}>About Me</button>
       </nav>
