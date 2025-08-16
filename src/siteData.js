@@ -1,7 +1,7 @@
 const siteData = {
   brand: {
     name: "Ardon Garcia",
-    role: "Full-Stack Developer & SaaS Specialist",
+    role: "Full-Stack Developer & IT Support Specialist",
     email: "ardongadgarcia@gmail.com",
     phone: "+63 991 4866 906",
     location: "Philippines",
@@ -13,20 +13,20 @@ const siteData = {
 
   offer: {
     overline: "WHAT I OFFER",
-    title: "CUSTOM WEBSITES, ECOMMERCE & SAAS SOLUTIONS",
+    title: "CUSTOM WEBSITES, ECOMMERCE & IT SOLUTIONS",
     blurb:
-      "From custom websites to full SaaS platforms—I build mobile-first, scalable solutions. Whether you need a Shopify store, WordPress site, Webflow design, or a complete SaaS application, I deliver clean, secure, and high-performing results.",
+      "From custom websites to e-commerce stores and IT support—I build mobile-first, scalable solutions. Whether you need a Shopify store, WordPress site, Webflow design, or IT infrastructure support, I deliver clean, secure, and high-performing results.",
     bullets: [
       { title: "Custom Websites", text: "Portfolio sites, business websites, landing pages." },
       { title: "E-commerce Solutions", text: "Shopify stores, WooCommerce, custom shopping carts." },
-      { title: "SaaS Applications", text: "Full-stack web applications and business platforms." },
+      { title: "IT Support", text: "Technical support, infrastructure setup, and system maintenance." },
       { title: "CMS Development", text: "WordPress themes, Webflow designs, custom CMS." },
       { title: "Fast & Scalable", text: "Modern tech stack, optimized performance, cloud-ready." },
       { title: "SEO & Marketing", text: "Technical SEO, PPC setup, conversion optimization." }
     ],
     button: "Schedule a Call",
     photo: "images/ardon.jpg",
-    badges: ["Custom Websites", "E-commerce", "SaaS Platforms", "CMS Development"]
+    badges: ["Custom Websites", "E-commerce", "IT Support", "CMS Development"]
   },
 
   services: {
@@ -38,7 +38,7 @@ const siteData = {
       { title: "Shopify Development", text: "Custom themes, apps, and store optimization.", link: "#contact" },
       { title: "WordPress Development", text: "Custom themes, plugins, and site optimization.", link: "#contact" },
       { title: "Webflow Design", text: "Custom designs and CMS development.", link: "#contact" },
-      { title: "SaaS Platform Development", text: "Scalable web applications and business tools.", link: "#contact" },
+      { title: "IT Support & Infrastructure", text: "Technical support, system setup, and maintenance.", link: "#contact" },
       { title: "E-commerce Solutions", text: "WooCommerce, custom shopping carts, payment integration.", link: "#contact" }
     ]
   },
@@ -119,16 +119,16 @@ const siteData = {
         ctaSecondary: "Learn More"
       },
       {
-        name: "eCommerce & SaaS",
-        bestFor: "Custom stores & platforms",
+        name: "eCommerce & IT Support",
+        bestFor: "Custom stores & technical support",
         features: [
           "Shopify/WooCommerce or custom",
           "Payment integration",
           "Catalog setup",
           "Performance & security",
           "Admin training",
-          "Custom features",
-          "Ongoing support"
+          "IT infrastructure support",
+          "Ongoing maintenance"
         ],
         timeline: "Scoped after discovery",
         cta: "Book a Free Discovery Call",

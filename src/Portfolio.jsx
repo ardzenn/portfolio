@@ -364,7 +364,11 @@ export default function Portfolio(){
       case "testimonials":
         return renderTestimonialsSection();
       case "plans":
-        return <Plans onContactClick={() => snapTo(7)} />;
+        return (
+          <div className="plans-content">
+            <Plans onContactClick={() => snapTo(7)} />
+          </div>
+        );
       case "billboard":
         return renderBillboardSection();
       case "contact":

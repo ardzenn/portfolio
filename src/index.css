@@ -317,7 +317,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"],
 .tl-slide[data-group="projects"],
 .tl-slide[data-group="testimonials"],
-.tl-slide[data-group="pricing"],
+.tl-slide[data-group="plans"],
 .tl-slide[data-group="billboard"],
 .tl-slide[data-group="contact"] {
   grid-template-columns: 1fr;
@@ -334,7 +334,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"]::-webkit-scrollbar,
 .tl-slide[data-group="projects"]::-webkit-scrollbar,
 .tl-slide[data-group="testimonials"]::-webkit-scrollbar,
-.tl-slide[data-group="pricing"]::-webkit-scrollbar,
+.tl-slide[data-group="plans"]::-webkit-scrollbar,
 .tl-slide[data-group="contact"]::-webkit-scrollbar {
   width: 6px;
 }
@@ -343,7 +343,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"]::-webkit-scrollbar-track,
 .tl-slide[data-group="projects"]::-webkit-scrollbar-track,
 .tl-slide[data-group="testimonials"]::-webkit-scrollbar-track,
-.tl-slide[data-group="pricing"]::-webkit-scrollbar-track,
+.tl-slide[data-group="plans"]::-webkit-scrollbar-track,
 .tl-slide[data-group="contact"]::-webkit-scrollbar-track {
   background: rgba(229, 231, 235, 0.3);
   border-radius: 3px;
@@ -353,7 +353,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"]::-webkit-scrollbar-thumb,
 .tl-slide[data-group="projects"]::-webkit-scrollbar-thumb,
 .tl-slide[data-group="testimonials"]::-webkit-scrollbar-thumb,
-.tl-slide[data-group="pricing"]::-webkit-scrollbar-thumb,
+.tl-slide[data-group="plans"]::-webkit-scrollbar-thumb,
 .tl-slide[data-group="contact"]::-webkit-scrollbar-thumb {
   background: var(--accent-primary);
   border-radius: 3px;
@@ -363,7 +363,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"]::-webkit-scrollbar-thumb:hover,
 .tl-slide[data-group="projects"]::-webkit-scrollbar-thumb:hover,
 .tl-slide[data-group="testimonials"]::-webkit-scrollbar-thumb:hover,
-.tl-slide[data-group="pricing"]::-webkit-scrollbar-thumb:hover,
+.tl-slide[data-group="plans"]::-webkit-scrollbar-thumb:hover,
 .tl-slide[data-group="contact"]::-webkit-scrollbar-thumb:hover {
   background: var(--accent-secondary);
 }
@@ -372,7 +372,7 @@ body.is-scrolling .tl-marquee .tl-marquee-track {
 .tl-slide[data-group="services"]:after,
 .tl-slide[data-group="projects"]:after,
 .tl-slide[data-group="testimonials"]:after,
-.tl-slide[data-group="pricing"]:after,
+.tl-slide[data-group="plans"]:after,
 .tl-slide[data-group="contact"]:after {
   content: '';
   position: absolute;
@@ -3682,15 +3682,35 @@ textarea{ min-height:120px; resize:vertical }
 
 /* ===== PLANS SECTION STYLES ===== */
 
+/* Ensure plans section displays properly in timeline */
+.tl-slide[data-group="plans"] {
+  overflow-y: auto !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+}
+
+.tl-slide[data-group="plans"] .plans-content {
+  height: 100% !important;
+  overflow-y: auto !important;
+  padding: 2rem !important;
+}
+
 .plans-section {
   padding: 4rem 2rem;
   background: var(--surface);
   position: relative;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .plans-content {
   max-width: 1200px;
   margin: 0 auto;
+  padding-bottom: 2rem;
+  flex: 1;
+  overflow-y: auto;
 }
 
 /* Plans Header */
@@ -3742,6 +3762,7 @@ textarea{ min-height:120px; resize:vertical }
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
+  grid-auto-rows: minmax(auto, 1fr);
 }
 
 .plan-card {
@@ -3752,6 +3773,9 @@ textarea{ min-height:120px; resize:vertical }
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .plan-card:hover {
@@ -3832,6 +3856,8 @@ textarea{ min-height:120px; resize:vertical }
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .plan-ctas .btn-primary,
@@ -4217,8 +4243,16 @@ textarea{ min-height:120px; resize:vertical }
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .tl-slide[data-group="plans"] {
+    overflow-y: visible !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  
   .plans-section {
     padding: 2rem 1rem;
+    min-height: auto;
+    overflow-y: visible;
   }
   
   .plans-header .section-title {
@@ -4228,6 +4262,7 @@ textarea{ min-height:120px; resize:vertical }
   .plans-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    grid-auto-rows: auto;
   }
   
   .plan-card {

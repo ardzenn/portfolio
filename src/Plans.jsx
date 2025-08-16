@@ -71,7 +71,6 @@ ${formData.message}
 
   return (
     <section id="plans" className="plans-section">
-      <div className="plans-content">
         {/* Header */}
         <div className="plans-header">
           <div className="section-overline">{siteData.plans.overline}</div>
@@ -196,7 +195,6 @@ ${formData.message}
             </div>
           </div>
         </div>
-      </div>
 
       {/* Modal */}
       {isModalOpen && (
@@ -247,7 +245,7 @@ ${formData.message}
                   <option value="Starter Website">Starter Website</option>
                   <option value="Business Website">Business Website</option>
                   <option value="Monthly Care">Monthly Care</option>
-                  <option value="eCommerce & SaaS">eCommerce & SaaS</option>
+                                     <option value="eCommerce & IT Support">eCommerce & IT Support</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
