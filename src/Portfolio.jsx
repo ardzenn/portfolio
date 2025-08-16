@@ -423,11 +423,7 @@ export default function Portfolio(){
               <div className="code-line"><span className="code-tag">&lt;/html&gt;</span></div>
             </div>
           </div>
-          <div className="floating-icons">
-            <div className="icon-badge">⚡</div>
-            <div className="icon-badge">📱</div>
-            <div className="icon-badge">🔒</div>
-          </div>
+
         </div>
         <div className="media-fg" aria-hidden></div>
         <div className="media-gloss"></div>
@@ -724,7 +720,7 @@ export default function Portfolio(){
     </main>
 
     <footer className="tl-foot">
-      © {new Date().getFullYear()} Ardon Garcia — React + Vite
+              © {new Date().getFullYear()} Ardon Garcia
       <br />
       <small>{siteData.brand.tagline}</small>
       <br />
