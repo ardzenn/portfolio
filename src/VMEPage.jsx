@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useMemo } from "react";
+import siteData from './siteData.js';
 
 export default function VMEPage(){
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -190,88 +191,98 @@ export default function VMEPage(){
           <div className="lb-inner about-modal" onClick={(e)=>e.stopPropagation()}>
             <button className="lb-x" onClick={closeAboutModal} aria-label="Close">×</button>
             <div className="about-content">
-              <h2>Ardon Garcia</h2>
-              <p className="subtitle">NHA Camarin Barangay 175 Caloocan City</p>
+              <h2>{siteData.about.name}</h2>
+              <p className="subtitle">{siteData.about.location}</p>
               
               <div className="about-section">
                 <h3>Executive Summary</h3>
-                <p>Versatile IT professional with expertise in IT Management, System Configuration, and Custom Application Development. Demonstrated success in designing, deploying, and maintaining digital solutions that enhance operational efficiency, client engagement, and data integrity. Proven ability to lead cross-functional teams, translate complex business requirements into scalable technical solutions, and ensure seamless adoption through comprehensive end-user training. Passionate about developing innovative, secure, and high-performing IT systems that drive measurable business growth.</p>
+                <p>{siteData.about.executiveSummary}</p>
               </div>
               
               <div className="about-section">
                 <h3>Core Skills</h3>
                 <div className="skills-grid">
                   <div className="skill-category">
-                    <h4>💻 Development & Tools</h4>
-                    <p>Node.js, Claude, Python, Cursor, SQL, ChatGPT, EJS, N8N, Microsoft Office, XML, Windsurf, JSON, Cline, Google Workspace, Dreamflow</p>
+                    <h4>Development & Tools</h4>
+                    <p>{siteData.about.skills.technical[0]}</p>
                   </div>
                   <div className="skill-category">
-                    <h4>📊 Business & IT Systems</h4>
-                    <p>CRM Management, POS Systems, Chatbot Configuration, ITSM, Compensation Software, AI Automation</p>
+                    <h4>Business & IT Systems</h4>
+                    <p>{siteData.about.skills.technical[1]}</p>
                   </div>
                   <div className="skill-category">
-                    <h4>🛠 Technical Expertise</h4>
-                    <p>Network Protocols, System Troubleshooting, System Administration, Data Validation & Formatting</p>
+                    <h4>Technical Expertise</h4>
+                    <p>{siteData.about.skills.technical[2]}</p>
                   </div>
                   <div className="skill-category">
-                    <h4>🤝 Collaboration Tools</h4>
-                    <p>JIRA, Google Sheets, Excel, Pancake (POS, ChatBot, CRM)</p>
+                    <h4>Collaboration Tools</h4>
+                    <p>{siteData.about.skills.technical[3]}</p>
                   </div>
                   <div className="skill-category">
-                    <h4>📚 Additional Skills</h4>
-                    <p>End-user Support & Training, Technical Documentation, Workflow Optimization</p>
+                    <h4>Other</h4>
+                    <p>{siteData.about.skills.technical[4]}</p>
                   </div>
                 </div>
               </div>
 
               <div className="about-section">
+                <h3>Project Highlights</h3>
+                {siteData.about.projects.map((project, index) => (
+                  <div key={index} className="experience-item">
+                    <div className="experience-title">{project.title}</div>
+                    <div className="experience-company">Tech Stack: {project.techStack}</div>
+                    <div className="experience-duration">{project.period}</div>
+                    <ul>
+                      {project.highlights.map((highlight, hIndex) => (
+                        <li key={hIndex}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div className="about-section">
                 <h3>Work Experience</h3>
-                <div className="experience-item">
-                  <div className="experience-title">IT Support Specialist</div>
-                  <div className="experience-company">Vintel Med Enterprises</div>
-                  <div className="experience-duration">May 2024 – Present</div>
-                  <div className="experience-desc">Designed and successfully launched custom application to streamline sales operations, inventory management, and client engagement. Led comprehensive system configuration, data integration, and process automation initiatives resulting in improved operational efficiency.</div>
-                </div>
-                
-                <div className="experience-item">
-                  <div className="experience-title">Configuration Analyst</div>
-                  <div className="experience-company">Willis Towers Watson</div>
-                  <div className="experience-duration">March 2023 – April 2024</div>
-                  <div className="experience-desc">Successfully translated complex business requirements into precise technical configurations. Managed sophisticated data workflows, validation processes, and formatting procedures.</div>
-                </div>
-                
-                <div className="experience-item">
-                  <div className="experience-title">Technical Support Representative</div>
-                  <div className="experience-company">TechMahindra</div>
-                  <div className="experience-duration">July 2022 – December 2022</div>
-                  <div className="experience-desc">Resolved complex technical issues with exceptional efficiency, earning recognition as top performer. Provided outstanding customer service and technical support.</div>
-                </div>
+                {siteData.about.experience.map((exp, index) => (
+                  <div key={index} className="experience-item">
+                    <div className="experience-title">{exp.title}</div>
+                    <div className="experience-company">{exp.company}</div>
+                    <div className="experience-duration">{exp.period}</div>
+                    <ul>
+                      {exp.highlights.map((highlight, hIndex) => (
+                        <li key={hIndex}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
 
               <div className="about-section">
                 <h3>Education</h3>
                 <ul>
-                  <li>Bachelor of Science in Computer Science — AMA Computer College (November 2021)</li>
-                  <li>Technical-Vocational (Programmer Track) — AMA Senior High School (April 2018)</li>
+                  {siteData.about.education.map((edu, index) => (
+                    <li key={index}>{edu}</li>
+                  ))}
                 </ul>
               </div>
 
               <div className="about-section">
                 <h3>Certifications</h3>
                 <ul>
-                  <li>Cisco CCNA Routing & Switching (Introduction & Essentials) — 2019</li>
-                  <li>Java GUI Development — 2019</li>
-                  <li>Financial Management & Business Forecasting — 2021</li>
+                  {siteData.about.certifications.map((cert, index) => (
+                    <li key={index}>{cert}</li>
+                  ))}
                 </ul>
               </div>
 
               <div className="about-section">
                 <h3>Contact Information</h3>
-                <p><strong>📧 Email:</strong> <a href="mailto:dev@ardongarcia.space">dev@ardongarcia.space</a></p>
-                <p><strong>📱 Phone:</strong> +63 991 4866 906</p>
+                <p><strong>📧 Email:</strong> <a href={`mailto:${siteData.about.contact.email}`}>{siteData.about.contact.email}</a></p>
+                <p><strong>📱 Phone:</strong> {siteData.about.contact.phone}</p>
                 <div className="contact-links">
-                  <a href="https://www.linkedin.com/in/ardongarcia" target="_blank" rel="noreferrer">LinkedIn</a>
-                  <a href="https://ardongarcia.space" target="_blank" rel="noreferrer">Portfolio</a>
+                  {siteData.about.contact.links.map((link, index) => (
+                    <a key={index} href={link.url} target="_blank" rel="noreferrer">{link.name}</a>
+                  ))}
                 </div>
               </div>
             </div>

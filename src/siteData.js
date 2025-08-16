@@ -212,6 +212,104 @@ const siteData = {
   billboard: {
     title: "READY TO GET THE SITE YOU ALWAYS WANTED?",
     button: "Get Started Today"
+  },
+
+  about: {
+    name: "Ardon Garcia",
+    location: "NHA Residence 2, Barangay 175, Caloocan City",
+    executiveSummary: "Versatile IT professional skilled in IT Management, System Configuration, and Custom Application Development. Proven track record of designing, deploying, and maintaining digital solutions that improve operational efficiency, client engagement, and data integrity. Adept at managing cross-functional teams, translating business requirements into technical solutions, and ensuring smooth adoption through end-user training. Passionate about creating innovative, secure, and high-performing IT systems that drive business growth.",
+    skills: {
+      technical: [
+        "Python, Dreamflow, Node.js, EJS, SQL, XML, JSON, Microsoft Office, Google Workspace, Wordpress, Shopify",
+        "CRM Management, POS Systems, Chatbot Configurations, ITSM, Compensation Software, N8N, Configuration Analyst",
+        "Network Protocols, Troubleshooting, System Administration, Data Validation & Formatting",
+        "JIRA, Google Sheets, Excel, Pancake (POS, ChatBot, CRM)",
+        "End-user Support & Training, Documentation, Workflow Optimization"
+      ]
+    },
+    projects: [
+      {
+        title: "VME Portal – Pharmaceutical Sales & Operations Platform",
+        period: "2025",
+        techStack: "Node.js, Express.js, EJS, MongoDB, Bootstrap, JavaScript, CSS",
+        highlights: [
+          "Developed a custom Node.js + EJS web application for pharmaceutical sales reps",
+          "Implemented check-in system with selfie or signature capture",
+          "Built order booking system with cart, invoice generation, and admin notifications",
+          "Added daily reporting forms with automated data population and validation",
+          "Developed historical logs for check-ins, orders, and daily reports",
+          "Created an admin dashboard for managing hospitals, doctors, orders, and reports"
+        ]
+      },
+      {
+        title: "BizCore – Business Dashboard & CRM Platform",
+        period: "2025",
+        techStack: "React, Tailwind CSS, Supabase, Recharts, shadcn/ui",
+        highlights: [
+          "Designed a responsive business dashboard for sales tracking, collections, and inventory alerts",
+          "Built interactive charts and analytics using Recharts",
+          "Added role-based access controls and secure authentication",
+          "Integrated real-time updates for sales and low-stock alerts",
+          "Created modular CRUD management for products, clients, and transactions"
+        ]
+      }
+    ],
+    experience: [
+      {
+        title: "IT Support Specialist",
+        company: "Vintel Med Enterprises",
+        period: "May 2024 – August 2025",
+        highlights: [
+          "Designed and launched a custom application to streamline sales, inventory, and client engagement",
+          "Monitor and maintain network protocols, troubleshoot system issues, and ensure system security and uptime",
+          "Led system configuration, data integration, and process automation to boost efficiency",
+          "Managed CRM, POS, chatbot systems, and compensation software",
+          "Delivered end-user training and IT support, ensuring smooth system adoption"
+        ]
+      },
+      {
+        title: "Configuration Analyst",
+        company: "Willis Towers Watson",
+        period: "Mar 2023 – Apr 2024",
+        highlights: [
+          "Assess collection of data and documents for accuracy",
+          "Advanced Proficiency in Microsoft Excel and Google Sheets",
+          "Work well under pressure and meet ever challenging deadlines and stretching targets",
+          "Oversee the production of all data reports and distribute them to the correct recipients",
+          "Review, validate, format and upload configuration-related data provided by client",
+          "Ability to work with complex data, including validation, manipulation and formatting using data management tools"
+        ]
+      },
+      {
+        title: "Technical Support Representative",
+        company: "TechMahindra",
+        period: "Jul 2022 – Dec 2022",
+        highlights: [
+          "Resolved technical issues with high efficiency, earning recognition as a top performer",
+          "Committed to continuing improvement and providing excellent service to customers",
+          "Diagnosing and resolving technical problems, including network connectivity issues, software bugs, and hardware malfunctions",
+          "Identifying and diagnosing technical problems reported by customers",
+          "Developing a deep understanding of the products or services offered by the company"
+        ]
+      }
+    ],
+    education: [
+      "B.S. Computer Science — AMA Computer College (Nov 2022)",
+      "TechVoc — Programmer — AMA Senior High (Apr 2018)"
+    ],
+    certifications: [
+      "Cisco CCNA Routing & Switching (Introduction & Essentials) — 2019",
+      "Java GUI Development — 2019",
+      "Financial Management & Business Forecasting — 2021"
+    ],
+    contact: {
+      email: "ardongadgarcia@gmail.com",
+      phone: "+63 991 4866 906",
+      links: [
+        { name: "Portfolio", url: "https://ardongarcia.space" },
+        { name: "LinkedIn", url: "https://www.linkedin.com/in/ardongarcia" }
+      ]
+    }
   }
 };
 
