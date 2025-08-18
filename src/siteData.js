@@ -35,10 +35,10 @@ const siteData = {
     intro: "From custom development to platform-specific solutions, I deliver scalable, high-performance web applications and websites.",
     items: [
       { title: "Custom Web Development", text: "React, Node.js, full-stack applications.", link: "#contact" },
+      { title: "Mobile App Development", text: "React Native, cross-platform mobile applications.", link: "#contact" },
       { title: "E-commerce Solutions", text: "Shopify, WooCommerce, Magento, custom shopping carts.", link: "#contact" },
       { title: "WordPress Development", text: "Custom themes, plugins, and site optimization.", link: "#contact" },
       { title: "Webflow Design", text: "Custom designs and CMS development.", link: "#contact" },
-      { title: "IT Support & Infrastructure", text: "Technical support, system setup, and maintenance.", link: "#contact" },
       { title: "SaaS & Business Apps", text: "Custom business applications and automation tools.", link: "#contact" }
     ]
   },
