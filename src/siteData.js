@@ -1,7 +1,7 @@
 const siteData = {
   brand: {
     name: "Ardon Garcia",
-    role: "Full-Stack Developer & IT Support Specialist",
+    role: "Freelance Web Developer & IT Support Specialist",
     email: "ardongadgarcia@gmail.com",
     phone: "+63 991 4866 906",
     location: "Philippines",
